@@ -1,0 +1,136 @@
+# falfan-pgf-chronic-hypoxemia
+
+Code and workflow to reproduce the analysis of the article *Differential transcriptomic profile in response to hypoxia among chronic lung diseases with supplemental oxygen* (Cells, manuscript cells-4668415, under review).
+
+> **Status: under construction.** The workflow is being assembled stage by stage from the authors' working repository. Each stage is added only after its outputs have been checked against the article; the stage table below shows which ones are already here.
+
+[English](#english) · [Español](#español)
+
+---
+
+## English
+
+### What this is
+
+A targeted RNA panel (AmpliSeq for Illumina, hypoxia-related and reference genes) sequenced on an Illumina MiSeq, in whole blood from patients with chronic hypoxemia due to obstructive sleep apnea (OSA), chronic obstructive pulmonary disease (COPD) or interstitial lung disease (ILD), sampled before and one month after supplemental oxygen, and from healthy controls. Reads are aligned with several aligners, and the differential analysis is reported across a multiverse of analysis configurations.
+
+### Workflow
+
+```mermaid
+flowchart LR
+    geo[(GEO GSE351338<br/>raw reads)] --> s1[01-data<br/>download, checksums,<br/>technical replicates]
+    cfg[/config/samples.tsv<br/>config/panel/] --> s1
+    s1 --> s2[02-quality-control<br/>FastQC, MultiQC]
+    s1 --> s3[03-alignment<br/>alignment to GRCh38,<br/>counts per amplicon]
+    s3 --> s4[04-aligner-benchmark<br/>recovery and agreement]
+    s3 --> s5[05-differential-expression<br/>DESeq2 multiverse]
+    elisa[(immunoassays<br/>on request)] -.-> s6[06-protein<br/>paired tests]
+    s5 --> s7[07-figures-tables]
+    s4 --> s7
+    s6 --> s7
+    s7 --> out[/article figures<br/>and tables/]
+```
+
+Cylinders are data, rectangles are stages, parallelograms are inputs and outputs of the repository; the dashed arrow marks data that are not public.
+
+### Stages
+
+| Stage | What it does | Status |
+|---|---|---|
+| `01-data` | Downloads the reads from GEO, checks their MD5 checksums and sums the technical replicates | pending |
+| `02-quality-control` | FastQC and MultiQC; quality metrics per library | pending |
+| `03-alignment` | Aligns the reads to GRCh38 and counts them per amplicon | pending |
+| `04-aligner-benchmark` | Compares the aligners: recovery per amplicon, agreement, products outside the panel | pending |
+| `05-differential-expression` | DESeq2 across the multiverse of configurations, influence of each patient, sensitivity models, PCA | pending |
+| `06-protein` | Paired tests of the immunoassays and protein–transcript correlations | pending |
+| `07-figures-tables` | Figures and supplementary tables of the article | pending |
+
+### Repository layout
+
+```
+falfan-pgf-chronic-hypoxemia/
+├── config/
+│   ├── samples.tsv        one row per sequenced library (data dictionary in config/README.md)
+│   └── panel/             panel coordinates on GRCh38 (BED, SAF)
+├── envs/                  conda environments: alignment, R, Python
+├── workflow/
+│   ├── Snakefile
+│   └── scripts/           one folder per stage, 01-data … 07-figures-tables
+├── data/                  raw reads are downloaded here; not versioned
+├── results/               counts/, tables/, figures/ written by the workflow
+└── okf/                   knowledge layer (Open Knowledge Format)
+```
+
+### How to reproduce
+
+1. Install [conda](https://docs.conda.io) and [Snakemake](https://snakemake.readthedocs.io).
+2. Clone the repository and enter it.
+3. Create the environments: `conda env create -f envs/alignment.yml`, and the same for `analysis-r.yml` and `analysis-py.yml`.
+4. Run the workflow from the repository root: `snakemake --cores 4 all`.
+
+Only the stages already migrated run; for now that is the check of the sample table.
+
+### Software
+
+STAR 2.7.11b, Trim Galore 0.6.11, FastQC 0.12.1, MultiQC 1.33, samtools 1.23.1, Subread/featureCounts 2.1.1, R 4.4.3 with DESeq2 1.46.0, and Python 3.11 with pandas, NumPy, SciPy and Matplotlib. Exact versions are in `envs/`.
+
+### Data
+
+- **Raw reads:** GEO [GSE351338](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE351338) (BioProject PRJNA1545874), public once the article is published. See `data/README.md`.
+- **Clinical variables** (age, sex, body mass index, blood gases, spirometry, hypoxemia grade) are **not public**. They are available from the corresponding author on reasonable request and with the approval of the INER research ethics committee. Stages that need them stop with a clear message when the table is absent; the rest of the workflow runs without them.
+
+### Privacy protection
+
+Nothing that identifies a participant or describes a participant clinically can enter this repository. Three layers apply the rules, so one failing does not expose anything:
+
+1. **Local pre-push guard.** Enable it once per clone: `git config core.hooksPath .githooks`. It refuses other destinations and runs `.github/scripts/check_public_content.py` on every commit being pushed.
+2. **GitHub Actions** (`.github/workflows/privacy-check.yml`) runs the same check on every push and pull request, over the whole history.
+3. **Repository rules on GitHub** refuse, on the server, pushes with restricted paths (`metadata/`, `docs/`, `data/clinical/`, …), restricted file types (spreadsheets, Stata files, reads, alignments, archives) or files larger than 2 MB, and forbid deleting `main` or rewriting its history.
+
+The check accepts only the paths and file types listed in its allowlist; refuses tables with clinical or personal columns (age, sex, body mass index, blood gases, spirometry, names, record numbers, dates of birth); refuses study keys, e-mail addresses and local paths; and requires `config/samples.tsv` to keep its documented columns. A new kind of file needs the allowlist to be extended first, on purpose.
+
+### Citation
+
+Please cite the article and this repository; `CITATION.cff` lists the authors. The article reference and its DOI will be added here once it is published.
+
+### License
+
+Code: MIT (`LICENSE`). Data and metadata produced here: CC0-1.0 (`LICENSE-data`). Documentation and figures: CC-BY-4.0 (`LICENSE-docs`).
+
+---
+
+## Español
+
+### Qué es
+
+Un panel dirigido de RNA (AmpliSeq for Illumina, con genes relacionados con la hipoxia y genes de referencia) secuenciado en un Illumina MiSeq, en sangre de pacientes con hipoxemia crónica por apnea obstructiva del sueño (AOS), enfermedad pulmonar obstructiva crónica (EPOC) o enfermedad pulmonar intersticial (EPI), con toma antes y un mes después del oxígeno suplementario, y de controles sanos. Las lecturas se alinean con varios alineadores, y el análisis diferencial se informa a lo largo de un multiverso de configuraciones de análisis.
+
+### Flujo y etapas
+
+El diagrama y la tabla de etapas de la sección en inglés valen para las dos versiones; los nombres de carpetas y archivos van en inglés.
+
+### Cómo reproducirlo
+
+1. Instala [conda](https://docs.conda.io) y [Snakemake](https://snakemake.readthedocs.io).
+2. Clona el repositorio y entra en él.
+3. Crea los entornos: `conda env create -f envs/alignment.yml`, y lo mismo con `analysis-r.yml` y `analysis-py.yml`.
+4. Corre el flujo desde la raíz del repositorio: `snakemake --cores 4 all`.
+
+Solo corren las etapas ya migradas; por ahora, la comprobación de la tabla de muestras.
+
+### Datos
+
+- **Lecturas crudas:** GEO [GSE351338](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE351338) (BioProject PRJNA1545874), públicas a partir de la publicación del artículo. Ver `data/README.md`.
+- **Variables clínicas** (edad, sexo, índice de masa corporal, gases arteriales, espirometría, grado de hipoxemia): **no son públicas**. Se solicitan al autor de correspondencia, con justificación y con la aprobación del comité de ética en investigación del INER. Las etapas que las necesitan se detienen con un mensaje claro si la tabla no está; el resto del flujo corre sin ellas.
+
+### Protección de la privacidad
+
+Nada que identifique a un participante o lo describa clínicamente puede entrar a este repositorio. Las reglas se aplican en tres capas, para que la falla de una no exponga nada: el candado local antes de cada push (se activa una vez por copia con `git config core.hooksPath .githooks`), la revisión de GitHub Actions en cada push y las reglas del repositorio en GitHub, que rechazan en el servidor rutas, tipos de archivo y tamaños no permitidos. La revisión solo acepta las rutas y los tipos de archivo de su lista de permitidos; un tipo de archivo nuevo exige ampliar esa lista a propósito.
+
+### Cita y licencia
+
+Cita el artículo y este repositorio; `CITATION.cff` lista a los autores. Código: MIT (`LICENSE`). Datos y metadatos producidos aquí: CC0-1.0 (`LICENSE-data`). Documentación y figuras: CC-BY-4.0 (`LICENSE-docs`).
+
+---
+
+Laboratorio de Biología Computacional (LABBIC) · Instituto Nacional de Enfermedades Respiratorias Ismael Cosío Villegas (INER), Mexico City.

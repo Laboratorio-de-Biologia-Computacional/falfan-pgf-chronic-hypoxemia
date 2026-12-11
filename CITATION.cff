@@ -1,0 +1,85 @@
+cff-version: 1.2.0
+message: If you use this software, please cite the article and this repository.
+title: 'falfan-pgf-chronic-hypoxemia: code to reproduce the analysis of a targeted RNA-seq panel in chronic
+  hypoxemia before and after supplemental oxygen'
+abstract: Code, workflow and public metadata to reproduce the analysis of a targeted AmpliSeq RNA panel
+  measured in whole blood from patients with obstructive sleep apnea, COPD and interstitial lung disease,
+  sampled before and one month after supplemental oxygen, and from healthy controls (Cells, manuscript
+  cells-4668415). Raw reads are in GEO GSE351338. Clinical variables are not public and are available
+  from the authors on reasonable request.
+type: software
+languages:
+- en
+authors:
+- family-names: Falfán-Valencia
+  given-names: Ramcés
+  affiliation: Laboratorio de Neumogenómica, Instituto Nacional de Enfermedades Respiratorias Ismael Cosío
+    Villegas (INER), Ciudad de México, México
+- family-names: Balderas-Martínez
+  given-names: Yalbi Itzel
+  affiliation: Laboratorio de Biología Computacional, Instituto Nacional de Enfermedades Respiratorias
+    Ismael Cosío Villegas (INER), Ciudad de México, México
+- family-names: Nava-Quiroz
+  given-names: Karol J.
+  affiliation: Laboratorio de Neumogenómica, Instituto Nacional de Enfermedades Respiratorias Ismael Cosío
+    Villegas (INER), Ciudad de México, México
+- family-names: Fernández-Plata
+  given-names: Rosario
+  affiliation: Centro de Investigación en Tabaquismo y EPOC, Instituto Nacional de Enfermedades Respiratorias
+    Ismael Cosío Villegas (INER), Ciudad de México, México
+- family-names: Martínez-Briseño
+  given-names: David
+  affiliation: Centro de Investigación en Tabaquismo y EPOC, Instituto Nacional de Enfermedades Respiratorias
+    Ismael Cosío Villegas (INER), Ciudad de México, México
+- family-names: Thirion-Romero
+  given-names: Ireri
+  affiliation: Centro de Investigación en Tabaquismo y EPOC, Instituto Nacional de Enfermedades Respiratorias
+    Ismael Cosío Villegas (INER), Ciudad de México, México
+- family-names: Pérez-Rubio
+  given-names: Gloria
+  affiliation: Laboratorio de Neumogenómica, Instituto Nacional de Enfermedades Respiratorias Ismael Cosío
+    Villegas (INER), Ciudad de México, México
+- family-names: Rodríguez-Llamazares
+  given-names: Sebastián
+  affiliation: Centro de Investigación en Tabaquismo y EPOC, Instituto Nacional de Enfermedades Respiratorias
+    Ismael Cosío Villegas (INER), Ciudad de México, México
+- family-names: Pérez-Kawabe
+  given-names: Midori
+  affiliation: Centro de Investigación en Tabaquismo y EPOC, Instituto Nacional de Enfermedades Respiratorias
+    Ismael Cosío Villegas (INER), Ciudad de México, México
+- family-names: Rodríguez-Reyes
+  given-names: Yadira
+  affiliation: Clínica de Trastornos del Dormir, Instituto Nacional de Enfermedades Respiratorias Ismael
+    Cosío Villegas (INER), Ciudad de México, México
+- family-names: Guerrero-Zuñiga
+  given-names: Selene
+  affiliation: Clínica de Trastornos del Dormir, Instituto Nacional de Enfermedades Respiratorias Ismael
+    Cosío Villegas (INER), Ciudad de México, México
+- family-names: Orea-Tejeda
+  given-names: Arturo
+  affiliation: Departamento de Cardiología, Instituto Nacional de Enfermedades Respiratorias Ismael Cosío
+    Villegas (INER), Ciudad de México, México
+- family-names: Pérez-Padilla
+  given-names: Rogelio
+  affiliation: Centro de Investigación en Tabaquismo y EPOC, Instituto Nacional de Enfermedades Respiratorias
+    Ismael Cosío Villegas (INER), Ciudad de México, México
+- name: Mexican Translational Research Hypoxemia Working Group
+identifiers:
+- type: url
+  value: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE351338
+  description: Raw reads in the Gene Expression Omnibus (GSE351338)
+repository-code: https://github.com/Laboratorio-de-Biologia-Computacional/falfan-pgf-chronic-hypoxemia
+license: MIT
+license-url: https://github.com/Laboratorio-de-Biologia-Computacional/falfan-pgf-chronic-hypoxemia/blob/main/LICENSE
+keywords:
+- targeted RNA sequencing
+- amplicon panel
+- AmpliSeq
+- hypoxia
+- chronic hypoxemia
+- obstructive sleep apnea
+- COPD
+- interstitial lung disease
+- supplemental oxygen
+- PGF
+- reproducibility

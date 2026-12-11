@@ -1,0 +1,14 @@
+# Python: tables, protein analyses and figures.
+# Versions used on the LABBIC (INER) compute server.
+name: falfan-pgf-py
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pandas=2.2
+  - numpy=1.26
+  - scipy=1.13
+  - matplotlib=3.8
+  - requests=2.32
+  - graphviz
+  - python-graphviz

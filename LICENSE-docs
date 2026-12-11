@@ -1,0 +1,19 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+SPDX-License-Identifier: CC-BY-4.0
+
+Copyright (c) 2021-2026 Yalbi Itzel Balderas-Martínez and collaborators,
+Laboratorio de Biología Computacional (LABBIC), Instituto Nacional de Enfermedades
+Respiratorias Ismael Cosío Villegas (INER).
+
+SCOPE. Documentation of this project:
+  - README.md and every README.md under config/, workflow/, data/ and results/
+  - okf/** except okf/datasets/** (CC0-1.0) and okf/tools/**
+  - figures written by the workflow (results/**/*.png, *.tiff, *.pdf)
+
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+Suggested attribution: see CITATION.cff.
+
+EXCLUSIONS.
+  1. okf/tools/**: Open Knowledge Format tools vendored from their source repository; they
+     keep their original license.
+  2. Code (workflow/**, envs/**, .githooks/**): MIT, see LICENSE.

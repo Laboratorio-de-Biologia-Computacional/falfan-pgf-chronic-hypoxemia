@@ -1,0 +1,32 @@
+# Workflow of falfan-pgf-chronic-hypoxemia.
+#
+# Run from the repository root:
+#   snakemake --cores 4 all
+#
+# Stages are added one at a time (see README.md). For now the workflow only checks
+# the sample table that every later stage reads.
+
+import pandas as pd
+
+
+rule all:
+    input:
+        "results/samples-checked.txt",
+
+
+rule check_samples:
+    """One row per library, unique public keys, and every library of the differential
+    design with a person, a group and a time point."""
+    input:
+        "config/samples.tsv",
+    output:
+        "results/samples-checked.txt",
+    run:
+        samples = pd.read_csv(input[0], sep="\t")
+        assert samples.library.is_unique, "duplicated library key"
+        assert samples.gsm.is_unique, "duplicated GSM accession"
+        design = samples[samples.in_differential_design]
+        assert design.person.notna().all() and design.group.notna().all() and design.time.notna().all()
+        with open(output[0], "w") as handle:
+            handle.write(f"{len(samples)} libraries, {len(design)} in the differential design, "
+                         f"{design.person.nunique()} persons\n")

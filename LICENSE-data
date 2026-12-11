@@ -1,0 +1,20 @@
+CC0 1.0 Universal (CC0-1.0) — Public domain dedication
+SPDX-License-Identifier: CC0-1.0
+
+SCOPE. Data and metadata produced by this project:
+  - config/samples.tsv (study design per library, with the public GEO keys)
+  - config/panel/* (panel coordinates on GRCh38 computed by this project; see exclusion 3)
+  - results/**/*.tsv and results/**/*.csv written by the workflow
+  - okf/datasets/**
+
+Legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+EXCLUSIONS. Not covered by CC0:
+  1. Raw sequencing reads of the participants. They are not in this repository; they are
+     deposited in GEO (GSE351338) under the terms of the informed consent and of the
+     protocol approved by the INER research ethics committee.
+  2. Clinical variables of the participants. Not in this repository; available from the
+     corresponding author on reasonable request and with the committee's approval.
+  3. The Illumina AmpliSeq panel design (manifest IAA23289_1) and its primer sequences.
+     Not in this repository; their redistribution follows Illumina's terms. The panel
+     coordinates in config/panel/ are derived from that design.

@@ -1,0 +1,19 @@
+# falfan-pgf-chronic-hypoxemia — knowledge layer
+
+dc:title: "Differential transcriptomic profile in response to hypoxia among chronic lung diseases with supplemental oxygen — analysis code"
+dc:creator: "Balderas-Martínez, Yalbi Itzel"
+dc:contributor: "Falfán-Valencia, Ramcés; Pérez-Padilla, Rogelio; Mexican Translational Research Hypoxemia Working Group"
+dc:publisher: "Laboratorio de Biología Computacional (LABBIC), Instituto Nacional de Enfermedades Respiratorias (INER)"
+dc:date: "2026-12"
+dc:type: "Software; Dataset; Text"
+dc:language: "en"
+dc:rights: "Code MIT; data and metadata CC0-1.0; documentation CC-BY-4.0"
+dc:subject: "NCBITaxon:9606; hypoxia; amplicon panel; targeted RNA sequencing; supplemental oxygen"
+dc:identifier: "github.com/Laboratorio-de-Biologia-Computacional/falfan-pgf-chronic-hypoxemia"
+
+Knowledge layer of the repository: what each dataset is, how each stage of the workflow works and why. It grows with the workflow, one stage at a time.
+
+| If you want to know | Read |
+|---|---|
+| where the reads are | [GEO GSE351338](datasets/geo-gse351338.md) |
+| what changed | [log](log.md) |
