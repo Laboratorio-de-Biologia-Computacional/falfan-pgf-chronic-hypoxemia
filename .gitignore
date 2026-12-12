@@ -22,3 +22,5 @@ okf-visor.html
 .Rhistory
 .RData
 .Rproj.user/
+# Reports too large to version, rebuilt by the workflow
+results/qc/

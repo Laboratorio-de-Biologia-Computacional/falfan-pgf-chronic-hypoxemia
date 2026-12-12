@@ -15,6 +15,8 @@ rule all:
     input:
         "results/tables/samples-check.tsv",
         "results/tables/raw-reads-check.tsv",
+        "results/tables/fastqc-metrics.tsv",
+        "results/tables/quality-summary.tsv",
 
 
 rule check_samples:
@@ -24,6 +26,8 @@ rule check_samples:
         "config/samples.tsv",
     output:
         "results/tables/samples-check.tsv",
+    conda:
+        "../envs/analysis-py.yml"
     run:
         samples = pd.read_csv(input[0], sep="\t")
         assert samples.library.is_unique, "duplicated library key"
@@ -48,6 +52,53 @@ rule check_raw_reads:
     output:
         "results/tables/raw-reads-check.tsv",
     threads: config["threads"]
+    conda:
+        "../envs/analysis-py.yml"
     shell:
         "python3 workflow/scripts/01-data/check-raw-reads.py {config[raw_dir]} "
         "{input.table} {input.samples} {output} {config[verify_checksums]} {threads}"
+
+
+# ---------------------------------------------------------------- 02-quality-control
+
+STEMS = [f.replace(".fastq.gz", "") for f in RAW.file]
+
+
+rule fastqc:
+    """FastQC report of one FASTQ file. Reports are large and are not versioned."""
+    input:
+        lambda w: f"{config['raw_dir']}/{w.stem}.fastq.gz",
+    output:
+        "results/qc/fastqc/{stem}_fastqc.zip",
+    conda:
+        "../envs/alignment.yml"
+    shell:
+        "fastqc --quiet --noextract -o results/qc/fastqc {input}"
+
+
+rule multiqc:
+    """MultiQC report over all the FastQC reports (not versioned)."""
+    input:
+        expand("results/qc/fastqc/{stem}_fastqc.zip", stem=STEMS),
+    output:
+        "results/qc/multiqc.html",
+    conda:
+        "../envs/alignment.yml"
+    shell:
+        "multiqc --force --quiet -o results/qc -n multiqc.html results/qc/fastqc"
+
+
+rule fastqc_metrics:
+    """Readable table of the FastQC reports and the summary the Methods state."""
+    input:
+        samples="config/samples.tsv",
+        zips=expand("results/qc/fastqc/{stem}_fastqc.zip", stem=STEMS),
+        report="results/qc/multiqc.html",
+    output:
+        metrics="results/tables/fastqc-metrics.tsv",
+        summary="results/tables/quality-summary.tsv",
+    conda:
+        "../envs/analysis-py.yml"
+    shell:
+        "python3 workflow/scripts/02-quality-control/fastqc-metrics.py "
+        "{input.samples} {output.metrics} {output.summary} {input.zips}"

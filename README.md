@@ -38,7 +38,7 @@ Cylinders are data, rectangles are stages, parallelograms are inputs and outputs
 | Stage | What it does | Status |
 |---|---|---|
 | `01-data` | Checks the raw reads: checksums against GEO, read pairs, sequencing run and flow cell | verified |
-| `02-quality-control` | FastQC and MultiQC; quality metrics per library | pending |
+| `02-quality-control` | FastQC and MultiQC; quality metrics per file and a summary of the sequencing | verified |
 | `03-alignment` | Aligns the reads to GRCh38, counts them per amplicon and sums the technical replicates | pending |
 | `04-aligner-benchmark` | Compares the aligners: recovery per amplicon, agreement, products outside the panel | pending |
 | `05-differential-expression` | DESeq2 across the multiverse of configurations, influence of each patient, sensitivity models, PCA | pending |

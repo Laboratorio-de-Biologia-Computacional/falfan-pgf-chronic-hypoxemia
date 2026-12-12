@@ -1,0 +1,2 @@
+files	sequencing_runs	shortest_read	longest_read	files_failing_base_quality	adapter_max_percent
+192	4	35	76	0	0.04
