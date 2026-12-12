@@ -32,12 +32,13 @@ ALLOWLIST = re.compile(r"""^(
       README\.md | CITATION\.cff | LICENSE | LICENSE-data | LICENSE-docs | \.gitignore
     | \.githooks/pre-push
     | \.github/(workflows/[a-z0-9-]+\.ya?ml | scripts/[a-z0-9_]+\.py)
-    | config/(README\.md | samples\.tsv | raw-reads\.tsv | config\.yaml | panel/panel-GRCh38-[a-z-]+\.(bed|saf))
-    | envs/[a-z0-9-]+\.ya?ml
+    | config/(README\.md | samples\.tsv | raw-reads\.tsv | config\.yaml
+              | panel/(panel-GRCh38-[a-z-]+\.(bed|saf) | panel-genes-ensembl115\.tsv))
+    | envs/([a-z0-9-]+\.ya?ml | server/[a-z0-9-]+-linux-64\.txt)
     | workflow/(Snakefile | rules/[a-z0-9-]+\.smk
                | scripts/0[1-7]-[a-z-]+/([a-z0-9-]+\.(py|R|sh) | README\.md))
     | data/README\.md
-    | results/(README\.md | (counts|tables|figures)/[A-Za-z0-9._-]+\.(tsv|csv|png|pdf|svg|mmd))
+    | results/(README\.md | (counts|tables|figures)/([a-z0-9]+/)?[A-Za-z0-9._-]+\.(tsv|csv|png|pdf|svg|mmd))
     | okf/([a-z0-9/_-]+\.md | tools/(okf_lint\.py | generate_viewer\.py | README\.txt))
 )$""", re.X)
 
@@ -59,6 +60,12 @@ SAMPLES_HEADER = ["library", "person", "gsm", "group", "diagnosis", "time", "run
                   "technical_replicate", "read_pairs", "in_differential_design", "patient_has_both_times"]
 
 EXEMPT_FROM_TEXT_SCAN = ("okf/tools/", ".githooks/", ".github/scripts/")  # hold the patterns they look for
+
+# Gene count tables: some HGNC symbols look like study keys (HIP1, HIP2, HP1BP3). In these
+# tables the gene column is written by tidy-counts.py from the Ensembl annotation, so it is
+# left out of the identifier scan, but only on rows whose first column is an Ensembl gene ID.
+GENE_TABLE = re.compile(r"^results/counts/[a-z0-9]+/(panel|off-target)-genes\.tsv$")
+ENSEMBL_ROW = re.compile(r"^ENSG\d{11}\t[^\t]*\t")
 
 
 def git(*args):
@@ -93,7 +100,11 @@ def check_commit(commit):
                 problems.append(f"{where}: columns differ from the documented ones {header}")
         if path.startswith(EXEMPT_FROM_TEXT_SCAN):
             continue
+        gene_table = bool(GENE_TABLE.match(path))
         for number, line in enumerate(lines, 1):
+            if gene_table and ENSEMBL_ROW.match(line):
+                gene_id, _, rest = line.split("\t", 2)
+                line = f"{gene_id}\t\t{rest}"
             if IDENTIFIERS.search(line):
                 problems.append(f"{where}:{number}: {line.strip()[:90]}")
     return problems

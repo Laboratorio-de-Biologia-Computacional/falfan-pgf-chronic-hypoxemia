@@ -1,4 +1,4 @@
-# Quality control, alignment and counting.
+# Seven of the aligners, samtools and featureCounts (subread).
 # Versions used on the LABBIC (INER) compute server.
 name: falfan-pgf-alignment
 channels:
@@ -6,9 +6,10 @@ channels:
   - bioconda
 dependencies:
   - star=2.7.11b
-  - trim-galore=0.6.11
-  - cutadapt
-  - fastqc=0.12.1
-  - samtools=1.23.1
+  - hisat2=2.2.2
+  - bowtie2=2.5.5
+  - bwa=0.7.19
+  - minimap2=2.30
   - subread=2.1.1
-  - multiqc=1.33
+  - segemehl=0.3.4
+  - samtools=1.23.1

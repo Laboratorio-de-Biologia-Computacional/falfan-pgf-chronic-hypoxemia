@@ -17,6 +17,8 @@ rule all:
         "results/tables/raw-reads-check.tsv",
         "results/tables/fastqc-metrics.tsv",
         "results/tables/quality-summary.tsv",
+        expand("results/counts/{aligner}/{unit}.tsv", aligner=config["aligners"],
+               unit=["amplicons", "panel-genes", "off-target-genes"]),
 
 
 rule check_samples:
@@ -71,7 +73,7 @@ rule fastqc:
     output:
         "results/qc/fastqc/{stem}_fastqc.zip",
     conda:
-        "../envs/alignment.yml"
+        "../envs/quality-control.yml"
     shell:
         "fastqc --quiet --noextract -o results/qc/fastqc {input}"
 
@@ -83,7 +85,7 @@ rule multiqc:
     output:
         "results/qc/multiqc.html",
     conda:
-        "../envs/alignment.yml"
+        "../envs/quality-control.yml"
     shell:
         "multiqc --force --quiet -o results/qc -n multiqc.html results/qc/fastqc"
 
@@ -102,3 +104,119 @@ rule fastqc_metrics:
     shell:
         "python3 workflow/scripts/02-quality-control/fastqc-metrics.py "
         "{input.samples} {output.metrics} {output.summary} {input.zips}"
+
+
+# ---------------------------------------------------------------- 03-alignment
+
+LIBRARIES = sorted(RAW.library.unique())
+BENCH = ["gsnap", "magicblast", "bbmap"]
+
+
+def align_input(w):
+    return {"r1": f"{config['raw_dir']}/{w.library}_R1.fastq.gz",
+            "r2": f"{config['raw_dir']}/{w.library}_R2.fastq.gz"}
+
+
+rule align:
+    """One library, one aligner, against the whole genome; sorted and indexed BAM
+    (not versioned)."""
+    input:
+        unpack(align_input),
+    output:
+        bam="results/alignments/{aligner}/{library}.bam",
+        bai="results/alignments/{aligner}/{library}.bam.bai",
+    wildcard_constraints:
+        aligner="|".join(a for a in config["aligners"] if a not in BENCH),
+    params:
+        index=lambda w: config["indexes"][w.aligner],
+    threads: config["threads"]
+    conda:
+        "../envs/alignment.yml"
+    shell:
+        "bash workflow/scripts/03-alignment/align.sh {wildcards.aligner} {input.r1} {input.r2} "
+        "{output.bam} {threads} {params.index} {config[genome]} {config[bbmap_memory]}"
+
+
+use rule align as align_bench with:
+    wildcard_constraints:
+        aligner="|".join(a for a in config["aligners"] if a in BENCH),
+    conda:
+        "../envs/alignment-bench.yml"
+
+
+rule count_amplicons:
+    """Read pairs per panel amplicon, with both ends aligned and a unique assignment."""
+    input:
+        bams=expand("results/alignments/{{aligner}}/{library}.bam", library=LIBRARIES),
+        saf="config/panel/panel-GRCh38-amplicons.saf",
+    output:
+        temp("results/counts/{aligner}/featurecounts-amplicons.txt"),
+        temp("results/counts/{aligner}/featurecounts-amplicons.txt.summary"),
+    log:
+        "results/counts/{aligner}/logs/featurecounts-amplicons.log",
+    # One thread on purpose: with several threads, featureCounts can pair mates
+    # differently across chunks of a coordinate-sorted BAM. On the segemehl BAMs, two
+    # runs with 8 threads gave HBB counts 2 read pairs apart; with 1 thread the count
+    # is the same every time.
+    threads: 1
+    conda:
+        "../envs/alignment.yml"
+    shell:
+        # featureCounts writes its temporary files next to the output unless told
+        # otherwise; each job gets its own folder so that two counts of the same
+        # aligner running at once do not touch each other's files.
+        "tmp=$(mktemp -d) && featureCounts -a {input.saf} -F SAF -p --countReadPairs -B -T 1 "
+        "--tmpDir $tmp -o {output[0]} {input.bams} > {log} 2>&1 && rm -rf $tmp"
+
+
+rule count_genes:
+    """Read pairs per Ensembl gene, against the whole annotation, keeping multi-mapping
+    reads and overlaps (-M -O): the second counting unit of the multiverse. The panel
+    genes and the off-target genes go to separate tables: only panel-genes.tsv enters
+    the statistics of stage 04; off-target-genes.tsv is for a separate exploratory
+    analysis. The full output against the whole annotation is not versioned."""
+    input:
+        bams=expand("results/alignments/{{aligner}}/{library}.bam", library=LIBRARIES),
+        gtf=config["annotation"],
+    output:
+        "results/counts/{aligner}/featurecounts-genes.txt",
+        "results/counts/{aligner}/featurecounts-genes.txt.summary",
+    log:
+        "results/counts/{aligner}/logs/featurecounts-genes.log",
+    threads: 1  # see count_amplicons
+    conda:
+        "../envs/alignment.yml"
+    shell:
+        "tmp=$(mktemp -d) && featureCounts -a {input.gtf} -F GTF -t exon -g gene_id -M -O -p "
+        "--countReadPairs -B -T 1 --tmpDir $tmp -o {output[0]} {input.bams} > {log} 2>&1 "
+        "&& rm -rf $tmp"
+
+
+rule tidy_amplicons:
+    input:
+        "results/counts/{aligner}/featurecounts-amplicons.txt",
+        "results/counts/{aligner}/featurecounts-amplicons.txt.summary",
+    output:
+        counts="results/counts/{aligner}/amplicons.tsv",
+        summary="results/counts/{aligner}/amplicons-summary.tsv",
+    conda:
+        "../envs/analysis-py.yml"
+    shell:
+        "python3 workflow/scripts/03-alignment/tidy-counts.py {input[0]} {output.counts} {output.summary}"
+
+
+rule tidy_genes:
+    input:
+        "results/counts/{aligner}/featurecounts-genes.txt",
+        "results/counts/{aligner}/featurecounts-genes.txt.summary",
+        panel="config/panel/panel-genes-ensembl115.tsv",
+        gtf=config["annotation"],
+    output:
+        counts="results/counts/{aligner}/panel-genes.tsv",
+        summary="results/counts/{aligner}/genes-summary.tsv",
+        off_target="results/counts/{aligner}/off-target-genes.tsv",
+    conda:
+        "../envs/analysis-py.yml"
+    shell:
+        "python3 workflow/scripts/03-alignment/tidy-counts.py {input[0]} {output.counts} "
+        "{output.summary} --genes {input.gtf} {input.panel} {output.off_target}"

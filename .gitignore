@@ -24,3 +24,6 @@ okf-visor.html
 .Rproj.user/
 # Reports too large to version, rebuilt by the workflow
 results/qc/
+results/alignments/
+results/counts/*/featurecounts-*
+results/counts/*/logs/

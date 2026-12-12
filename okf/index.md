@@ -18,4 +18,5 @@ Knowledge layer of the repository: what each dataset is, how each stage of the w
 | where the reads are | [GEO GSE351338](datasets/geo-gse351338.md) |
 | how the raw reads are checked | [stage 01-data](pipelines/01-data.md) |
 | how the read quality was checked | [stage 02-quality-control](pipelines/02-quality-control.md) |
+| how the reads were aligned and counted | [stage 03-alignment](pipelines/03-alignment.md) |
 | what changed | [log](log.md) |

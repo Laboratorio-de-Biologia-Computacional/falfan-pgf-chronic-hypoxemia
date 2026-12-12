@@ -4,3 +4,26 @@ raw_dir: data/raw
 # rewritten by SRA; read pairs, runs and flow cells are still checked.
 verify_checksums: true
 threads: 4
+
+# Reference: Ensembl 115, GRCh38 primary assembly, and its annotation.
+genome: data/reference/Homo_sapiens.GRCh38.dna.primary_assembly.fa
+annotation: data/reference/Homo_sapiens.GRCh38.115.gtf
+
+# One index per aligner, built from the genome above (see
+# workflow/scripts/03-alignment/README.md for how each was built). For gsnap, the
+# path is <database folder>/<database name>.
+indexes:
+  star: data/reference/star
+  hisat2: data/reference/hisat2/GRCh38
+  bowtie2: data/reference/bowtie2/GRCh38
+  bwa: data/reference/bwa/GRCh38
+  minimap2: data/reference/Homo_sapiens.GRCh38.dna.primary_assembly.fa
+  subjunc: data/reference/subread/GRCh38
+  segemehl: data/reference/segemehl/GRCh38.idx
+  gsnap: data/reference/gmap/GRCh38
+  magicblast: data/reference/magicblast/GRCh38
+  bbmap: data/reference/bbmap
+
+# Aligners to run. Stage 04 leaves bowtie2 out of the analysis (see its README).
+aligners: [star, hisat2, subjunc, gsnap, magicblast, bbmap, minimap2, bwa, segemehl, bowtie2]
+bbmap_memory: 24g

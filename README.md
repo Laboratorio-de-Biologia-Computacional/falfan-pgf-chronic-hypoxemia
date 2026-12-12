@@ -21,7 +21,7 @@ flowchart LR
     geo[(GEO GSE351338<br/>raw reads)] --> s1[01-data<br/>checksums, read pairs,<br/>runs]
     cfg[/config/samples.tsv<br/>config/panel/] --> s1
     s1 --> s2[02-quality-control<br/>FastQC, MultiQC]
-    s1 --> s3[03-alignment<br/>alignment to GRCh38,<br/>counts per amplicon,<br/>technical replicates]
+    s1 --> s3[03-alignment<br/>alignment to GRCh38,<br/>counts per amplicon<br/>and per gene]
     s3 --> s4[04-aligner-benchmark<br/>recovery and agreement]
     s3 --> s5[05-differential-expression<br/>DESeq2 multiverse]
     elisa[(immunoassays<br/>on request)] -.-> s6[06-protein<br/>paired tests]
@@ -39,9 +39,9 @@ Cylinders are data, rectangles are stages, parallelograms are inputs and outputs
 |---|---|---|
 | `01-data` | Checks the raw reads: checksums against GEO, read pairs, sequencing run and flow cell | verified |
 | `02-quality-control` | FastQC and MultiQC; quality metrics per file and a summary of the sequencing | verified |
-| `03-alignment` | Aligns the reads to GRCh38, counts them per amplicon and sums the technical replicates | pending |
+| `03-alignment` | Aligns the reads to GRCh38 with ten aligners and counts them per amplicon and per gene; genes outside the panel go to a separate table | counting verified |
 | `04-aligner-benchmark` | Compares the aligners: recovery per amplicon, agreement, products outside the panel | pending |
-| `05-differential-expression` | DESeq2 across the multiverse of configurations, influence of each patient, sensitivity models, PCA | pending |
+| `05-differential-expression` | Sums the technical replicates; DESeq2 across the multiverse of configurations, influence of each patient, sensitivity models, PCA | pending |
 | `06-protein` | Paired tests of the immunoassays and protein–transcript correlations | pending |
 | `07-figures-tables` | Figures and supplementary tables of the article | pending |
 
@@ -67,7 +67,7 @@ falfan-pgf-chronic-hypoxemia/
 
 1. Install [conda](https://docs.conda.io) and [Snakemake](https://snakemake.readthedocs.io).
 2. Clone the repository and enter it.
-3. Create the environments: `conda env create -f envs/alignment.yml`, and the same for `analysis-r.yml` and `analysis-py.yml`.
+3. Create the environments: `conda env create -f envs/quality-control.yml`, and the same for `alignment.yml`, `alignment-bench.yml`, `analysis-r.yml` and `analysis-py.yml`. With `snakemake --use-conda`, Snakemake creates them itself.
 4. Put the raw reads in `data/raw/` (see `workflow/scripts/01-data/README.md`).
 5. Run the workflow from the repository root: `snakemake --cores 4 all`.
 
@@ -116,7 +116,7 @@ El diagrama y la tabla de etapas de la sección en inglés valen para las dos ve
 
 1. Instala [conda](https://docs.conda.io) y [Snakemake](https://snakemake.readthedocs.io).
 2. Clona el repositorio y entra en él.
-3. Crea los entornos: `conda env create -f envs/alignment.yml`, y lo mismo con `analysis-r.yml` y `analysis-py.yml`.
+3. Crea los entornos: `conda env create -f envs/quality-control.yml`, y lo mismo con `alignment.yml`, `alignment-bench.yml`, `analysis-r.yml` y `analysis-py.yml`. Con `snakemake --use-conda`, Snakemake los crea solo.
 4. Pon las lecturas crudas en `data/raw/` (ver `workflow/scripts/01-data/README.md`).
 5. Corre el flujo desde la raíz del repositorio: `snakemake --cores 4 all`.
 

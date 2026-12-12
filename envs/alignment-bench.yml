@@ -1,0 +1,11 @@
+# GSNAP (gmap), Magic-BLAST and BBMap, with the samtools of envs/alignment.yml.
+# Versions used on the LABBIC (INER) compute server.
+name: falfan-pgf-alignment-bench
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - gmap=2024.11.20
+  - magicblast=1.7.0
+  - bbmap=39.01
+  - samtools=1.23.1

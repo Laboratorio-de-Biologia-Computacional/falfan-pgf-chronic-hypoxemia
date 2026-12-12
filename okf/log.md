@@ -2,9 +2,14 @@
 
 Reverse chronological order.
 
+## 2026-12-12 — stage 03-alignment: counting verified
+
+- Counting per amplicon and per Ensembl gene, run on the BAM files produced for the article; the alignment rules are written but not rerun. Genes outside the panel go to a separate table that the differential analysis does not read.
+- featureCounts runs with one thread, because with several threads its count of ambiguous read pairs changes between runs. A few cells therefore differ by a few read pairs from the authors' matrices, which were counted with eight threads.
+
 ## 2026-12-12 — stage 02-quality-control verified
 
-- FastQC 0.12.1 and MultiQC 1.33 in the environment built from `envs/alignment.yml`; the metrics equal those produced for the article, file by file. The summary confirms the number of sequencing runs and the read length stated in the Methods.
+- FastQC 0.12.1 and MultiQC 1.33 in the environment built from `envs/quality-control.yml`; the metrics equal those produced for the article, file by file. The summary confirms the number of sequencing runs and the read length stated in the Methods.
 
 ## 2026-12-12 — stage 01-data verified
 

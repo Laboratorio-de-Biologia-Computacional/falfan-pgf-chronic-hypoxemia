@@ -1,0 +1,9 @@
+# FastQC and MultiQC.
+# Versions used on the LABBIC (INER) compute server.
+name: falfan-pgf-qc
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - fastqc=0.12.1
+  - multiqc=1.33
