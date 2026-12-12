@@ -2,7 +2,7 @@
 
 Checks the raw reads before any other stage reads them.
 
-**Status: verified.** Run on the authors' server with the 192 FASTQ files deposited in GEO: every checksum equals the one registered in GEO, R1 and R2 have the same number of reads, the sequencing run and flow cell in each read header match `config/samples.tsv`, and the read pairs of the 92 participant libraries equal the ones recorded in the study design.
+**Status: verified.** Run on the authors' server with every FASTQ file deposited in GEO: every checksum equals the one registered in GEO, R1 and R2 have the same number of reads, the sequencing run and flow cell in each read header match `config/samples.tsv`, and the read pairs of every participant library equal the ones recorded in the study design (`results/tables/raw-reads-check.tsv`).
 
 | Script | Rule | Output |
 |---|---|---|
