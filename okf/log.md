@@ -2,6 +2,11 @@
 
 Reverse chronological order.
 
+## 2026-12-12 — stage 05-differential-expression: multiverse verified
+
+- DESeq2 over every contrast and every combination of counting unit, gene universe, normalization, aligner and demographic adjustment. The claims table has the same claims, configurations, verdicts and sample counts as the analysis of the article; effect sizes and adjusted p-values differ only in the fourth decimal, where the counts of stage 03 differ by a few read pairs.
+- Age, sex and hypoxemia grade come from a clinical table that is not versioned; the rule stops if it is missing. The influence of each patient, the sensitivity models and the PCA are still to be added.
+
 ## 2026-12-12 — stage 03-alignment: counting verified
 
 - Counting per amplicon and per Ensembl gene, run on the BAM files produced for the article; the alignment rules are written but not rerun. Genes outside the panel go to a separate table that the differential analysis does not read.

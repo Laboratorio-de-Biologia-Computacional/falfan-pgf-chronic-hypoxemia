@@ -27,3 +27,7 @@ indexes:
 # Aligners to run. Stage 04 leaves bowtie2 out of the analysis (see its README).
 aligners: [star, hisat2, subjunc, gsnap, magicblast, bbmap, minimap2, bwa, segemehl, bowtie2]
 bbmap_memory: 24g
+
+# Clinical table (not public, ignored by git): one row per library with sex, age and
+# hypoxemia_grade. Stage 05 stops with a message if it is not there.
+clinical: data/clinical/covariates.tsv

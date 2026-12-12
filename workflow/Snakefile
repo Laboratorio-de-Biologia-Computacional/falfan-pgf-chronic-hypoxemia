@@ -19,6 +19,8 @@ rule all:
         "results/tables/quality-summary.tsv",
         expand("results/counts/{aligner}/{unit}.tsv", aligner=config["aligners"],
                unit=["amplicons", "panel-genes", "off-target-genes"]),
+        # needs the clinical table, which is not public: see data/README.md
+        "results/tables/multiverse-claims.tsv",
 
 
 rule check_samples:
@@ -220,3 +222,28 @@ rule tidy_genes:
     shell:
         "python3 workflow/scripts/03-alignment/tidy-counts.py {input[0]} {output.counts} "
         "{output.summary} --genes {input.gtf} {input.panel} {output.off_target}"
+
+
+rule multiverse:
+    """Differential expression of the panel in every configuration of the multiverse
+    (stage 05). Sums the technical replicates. Stops with a message if the clinical
+    table (sex, age, hypoxemia grade) is not at config["clinical"]."""
+    input:
+        counts=expand("results/counts/{aligner}/{unit}.tsv", aligner=config["aligners"],
+                      unit=["amplicons", "panel-genes"]),
+        samples="config/samples.tsv",
+        scripts=["workflow/scripts/05-differential-expression/multiverse.R",
+                 "workflow/scripts/05-differential-expression/contrasts.R"],
+    output:
+        claims="results/tables/multiverse-claims.tsv",
+        grid="results/differential/multiverse-grid.csv.gz",
+    params:
+        clinical=config["clinical"],
+    threads: 18
+    conda:
+        "../envs/analysis-r.yml"
+    shell:
+        "Rscript {input.scripts[0]} --counts results/counts --samples {input.samples} "
+        "--clinical {params.clinical} --outdir results/differential "
+        "--claims {output.claims} --cores {threads}"
+

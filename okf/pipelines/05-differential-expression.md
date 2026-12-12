@@ -1,0 +1,17 @@
+---
+type: Pipeline
+title: "Stage 05-differential-expression: multiverse of differential expression"
+license: CC-BY-4.0
+schema:input: "results/counts/<aligner>/amplicons.tsv and panel-genes.tsv; config/samples.tsv; data/clinical/covariates.tsv (not versioned)"
+schema:output: "results/tables/multiverse-claims.tsv; results/differential/multiverse-grid.csv.gz (not versioned)"
+---
+
+# Stage 05-differential-expression: multiverse of differential expression
+
+Rule `multiverse` fits DESeq2 to every contrast of the study (`contrasts.R`) under every combination of the analysis decisions that the article examines (`multiverse.R`): the counting unit (amplicon or gene), the gene universe (all panel genes or only the well-covered ones), the normalization (the panel without HBB or three reference genes), the aligner, and the adjustment for age and sex in the cross-sectional contrasts. Each claim — one gene in one contrast — gets the fraction of configurations in which it is significant, and is called robust when that fraction reaches three quarters.
+
+Technical replicates of a library are summed before fitting. Patients sampled at both times enter the paired contrasts as their own block; the cross-sectional contrasts use one time point per patient, and the claims table reports how the verdict changes when the deepest library, the shallowest one or every library is used instead.
+
+Age, sex and hypoxemia grade come from a clinical table that the repository does not version (`data/README.md`). Without it the rule stops and says which file is missing.
+
+Verified on the authors' server against the analysis of the article: the same claims, configurations, verdicts and sample counts. Effect sizes and adjusted p-values differ only where the counts of stage 03 differ by a few read pairs.

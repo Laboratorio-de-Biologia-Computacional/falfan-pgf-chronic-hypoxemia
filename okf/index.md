@@ -19,4 +19,5 @@ Knowledge layer of the repository: what each dataset is, how each stage of the w
 | how the raw reads are checked | [stage 01-data](pipelines/01-data.md) |
 | how the read quality was checked | [stage 02-quality-control](pipelines/02-quality-control.md) |
 | how the reads were aligned and counted | [stage 03-alignment](pipelines/03-alignment.md) |
+| how the differential expression was tested and how robust each claim is | [stage 05-differential-expression](pipelines/05-differential-expression.md) |
 | what changed | [log](log.md) |

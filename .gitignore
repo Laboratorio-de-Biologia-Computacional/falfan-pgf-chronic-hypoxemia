@@ -27,3 +27,4 @@ results/qc/
 results/alignments/
 results/counts/*/featurecounts-*
 results/counts/*/logs/
+results/differential/
