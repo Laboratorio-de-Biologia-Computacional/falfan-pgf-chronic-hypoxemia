@@ -1,0 +1,6 @@
+# Folder with the raw FASTQ files, named as in GEO (HX-S001_R1.fastq.gz ...).
+raw_dir: data/raw
+# Compare each FASTQ with the checksum registered in GEO. Set to false for files
+# rewritten by SRA; read pairs, runs and flow cells are still checked.
+verify_checksums: true
+threads: 4

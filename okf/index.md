@@ -16,4 +16,5 @@ Knowledge layer of the repository: what each dataset is, how each stage of the w
 | If you want to know | Read |
 |---|---|
 | where the reads are | [GEO GSE351338](datasets/geo-gse351338.md) |
+| how the raw reads are checked | [stage 01-data](pipelines/01-data.md) |
 | what changed | [log](log.md) |

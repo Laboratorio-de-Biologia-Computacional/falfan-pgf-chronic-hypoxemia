@@ -8,10 +8,13 @@
 
 import pandas as pd
 
+configfile: "config/config.yaml"
+
 
 rule all:
     input:
-        "results/samples-checked.txt",
+        "results/tables/samples-check.tsv",
+        "results/tables/raw-reads-check.tsv",
 
 
 rule check_samples:
@@ -20,13 +23,31 @@ rule check_samples:
     input:
         "config/samples.tsv",
     output:
-        "results/samples-checked.txt",
+        "results/tables/samples-check.tsv",
     run:
         samples = pd.read_csv(input[0], sep="\t")
         assert samples.library.is_unique, "duplicated library key"
         assert samples.gsm.is_unique, "duplicated GSM accession"
         design = samples[samples.in_differential_design]
         assert design.person.notna().all() and design.group.notna().all() and design.time.notna().all()
-        with open(output[0], "w") as handle:
-            handle.write(f"{len(samples)} libraries, {len(design)} in the differential design, "
-                         f"{design.person.nunique()} persons\n")
+        pd.DataFrame([{"libraries": len(samples), "in_differential_design": len(design),
+                       "persons": design.person.nunique()}]).to_csv(output[0], sep="\t", index=False)
+
+
+# ---------------------------------------------------------------- 01-data
+
+RAW = pd.read_csv("config/raw-reads.tsv", sep="\t")
+
+
+rule check_raw_reads:
+    """Checksums against GEO, read pairs, and run and flow cell from the read headers."""
+    input:
+        reads=expand("{raw_dir}/{file}", raw_dir=config["raw_dir"], file=RAW.file),
+        table="config/raw-reads.tsv",
+        samples="config/samples.tsv",
+    output:
+        "results/tables/raw-reads-check.tsv",
+    threads: config["threads"]
+    shell:
+        "python3 workflow/scripts/01-data/check-raw-reads.py {config[raw_dir]} "
+        "{input.table} {input.samples} {output} {config[verify_checksums]} {threads}"

@@ -32,7 +32,7 @@ ALLOWLIST = re.compile(r"""^(
       README\.md | CITATION\.cff | LICENSE | LICENSE-data | LICENSE-docs | \.gitignore
     | \.githooks/pre-push
     | \.github/(workflows/[a-z0-9-]+\.ya?ml | scripts/[a-z0-9_]+\.py)
-    | config/(README\.md | samples\.tsv | panel/panel-GRCh38-[a-z-]+\.(bed|saf))
+    | config/(README\.md | samples\.tsv | raw-reads\.tsv | config\.yaml | panel/panel-GRCh38-[a-z-]+\.(bed|saf))
     | envs/[a-z0-9-]+\.ya?ml
     | workflow/(Snakefile | rules/[a-z0-9-]+\.smk
                | scripts/0[1-7]-[a-z-]+/([a-z0-9-]+\.(py|R|sh) | README\.md))

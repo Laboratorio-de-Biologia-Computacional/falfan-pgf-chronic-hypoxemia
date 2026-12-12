@@ -19,6 +19,14 @@ One row per sequenced library. Written by the authors' export script from the st
 | `in_differential_design` | true/false | `True` for the libraries of participants used in the differential analysis. |
 | `patient_has_both_times` | true/false | `True` if the patient has a library before and after oxygen. |
 
+## raw-reads.tsv
+
+One row per FASTQ file: `library`, `read` (`R1` or `R2`), `file` (name in GEO) and `md5` (checksum registered in GEO). Stage `01-data` checks the files against it.
+
+## config.yaml
+
+`raw_dir`, the folder with the raw FASTQ files (default `data/raw`); `verify_checksums`, whether to compare each file with its GEO checksum (default `true`); and `threads`.
+
 ## panel/
 
 Coordinates of the panel on GRCh38, computed by the authors from the Illumina AmpliSeq design (manifest IAA23289_1). Chromosome names follow Ensembl (`1`, not `chr1`).

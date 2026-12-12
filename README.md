@@ -18,10 +18,10 @@ A targeted RNA panel (AmpliSeq for Illumina, hypoxia-related and reference genes
 
 ```mermaid
 flowchart LR
-    geo[(GEO GSE351338<br/>raw reads)] --> s1[01-data<br/>download, checksums,<br/>technical replicates]
+    geo[(GEO GSE351338<br/>raw reads)] --> s1[01-data<br/>checksums, read pairs,<br/>runs]
     cfg[/config/samples.tsv<br/>config/panel/] --> s1
     s1 --> s2[02-quality-control<br/>FastQC, MultiQC]
-    s1 --> s3[03-alignment<br/>alignment to GRCh38,<br/>counts per amplicon]
+    s1 --> s3[03-alignment<br/>alignment to GRCh38,<br/>counts per amplicon,<br/>technical replicates]
     s3 --> s4[04-aligner-benchmark<br/>recovery and agreement]
     s3 --> s5[05-differential-expression<br/>DESeq2 multiverse]
     elisa[(immunoassays<br/>on request)] -.-> s6[06-protein<br/>paired tests]
@@ -37,9 +37,9 @@ Cylinders are data, rectangles are stages, parallelograms are inputs and outputs
 
 | Stage | What it does | Status |
 |---|---|---|
-| `01-data` | Downloads the reads from GEO, checks their MD5 checksums and sums the technical replicates | pending |
+| `01-data` | Checks the raw reads: checksums against GEO, read pairs, sequencing run and flow cell | verified |
 | `02-quality-control` | FastQC and MultiQC; quality metrics per library | pending |
-| `03-alignment` | Aligns the reads to GRCh38 and counts them per amplicon | pending |
+| `03-alignment` | Aligns the reads to GRCh38, counts them per amplicon and sums the technical replicates | pending |
 | `04-aligner-benchmark` | Compares the aligners: recovery per amplicon, agreement, products outside the panel | pending |
 | `05-differential-expression` | DESeq2 across the multiverse of configurations, influence of each patient, sensitivity models, PCA | pending |
 | `06-protein` | Paired tests of the immunoassays and protein–transcript correlations | pending |
@@ -51,6 +51,8 @@ Cylinders are data, rectangles are stages, parallelograms are inputs and outputs
 falfan-pgf-chronic-hypoxemia/
 ├── config/
 │   ├── samples.tsv        one row per sequenced library (data dictionary in config/README.md)
+│   ├── raw-reads.tsv      one row per FASTQ file, with its GEO checksum
+│   ├── config.yaml        folder of the raw reads and number of threads
 │   └── panel/             panel coordinates on GRCh38 (BED, SAF)
 ├── envs/                  conda environments: alignment, R, Python
 ├── workflow/
@@ -66,9 +68,10 @@ falfan-pgf-chronic-hypoxemia/
 1. Install [conda](https://docs.conda.io) and [Snakemake](https://snakemake.readthedocs.io).
 2. Clone the repository and enter it.
 3. Create the environments: `conda env create -f envs/alignment.yml`, and the same for `analysis-r.yml` and `analysis-py.yml`.
-4. Run the workflow from the repository root: `snakemake --cores 4 all`.
+4. Put the raw reads in `data/raw/` (see `workflow/scripts/01-data/README.md`).
+5. Run the workflow from the repository root: `snakemake --cores 4 all`.
 
-Only the stages already migrated run; for now that is the check of the sample table.
+Only the stages already migrated run.
 
 ### Software
 
@@ -114,9 +117,10 @@ El diagrama y la tabla de etapas de la sección en inglés valen para las dos ve
 1. Instala [conda](https://docs.conda.io) y [Snakemake](https://snakemake.readthedocs.io).
 2. Clona el repositorio y entra en él.
 3. Crea los entornos: `conda env create -f envs/alignment.yml`, y lo mismo con `analysis-r.yml` y `analysis-py.yml`.
-4. Corre el flujo desde la raíz del repositorio: `snakemake --cores 4 all`.
+4. Pon las lecturas crudas en `data/raw/` (ver `workflow/scripts/01-data/README.md`).
+5. Corre el flujo desde la raíz del repositorio: `snakemake --cores 4 all`.
 
-Solo corren las etapas ya migradas; por ahora, la comprobación de la tabla de muestras.
+Solo corren las etapas ya migradas.
 
 ### Datos
 
