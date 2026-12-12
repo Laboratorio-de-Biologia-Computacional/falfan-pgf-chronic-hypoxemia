@@ -3,7 +3,7 @@ type: Pipeline
 title: "Stage 05-differential-expression: multiverse of differential expression"
 license: CC-BY-4.0
 schema:input: "results/counts/<aligner>/amplicons.tsv and panel-genes.tsv; config/samples.tsv; data/clinical/covariates.tsv (not versioned)"
-schema:output: "results/tables/multiverse-claims.tsv; results/differential/multiverse-grid.csv.gz (not versioned)"
+schema:output: "results/tables/multiverse-claims.tsv; results/tables/influence-summary.tsv; results/differential/ (not versioned)"
 ---
 
 # Stage 05-differential-expression: multiverse of differential expression
@@ -12,6 +12,8 @@ Rule `multiverse` fits DESeq2 to every contrast of the study (`contrasts.R`) und
 
 Technical replicates of a library are summed before fitting. Patients sampled at both times enter the paired contrasts as their own block; the cross-sectional contrasts use one time point per patient, and the claims table reports how the verdict changes when the deepest library, the shallowest one or every library is used instead.
 
-Age, sex and hypoxemia grade come from a clinical table that the repository does not version (`data/README.md`). Without it the rule stops and says which file is missing.
+Rule `influence` removes each patient in turn, with all of their samples, and fits the main configuration again in every aligner (`influence.R`). For each claim it reports the worst case without one patient and how many patients, each removed alone, make the claim fall as far: a claim that falls without any one of several patients does not rest on a single person.
 
-Verified on the authors' server against the analysis of the article: the same claims, configurations, verdicts and sample counts. Effect sizes and adjusted p-values differ only where the counts of stage 03 differ by a few read pairs.
+Age, sex and hypoxemia grade come from a clinical table that the repository does not version (`data/README.md`). Without it the rule `multiverse` stops and says which file is missing; `influence` does not need it.
+
+Verified on the authors' server against the analysis of the article: the same claims, configurations, verdicts and sample counts. Effect sizes and adjusted p-values differ only where the counts of stage 03 differ by a few read pairs. The leave-one-patient-out fits equal those of the authors, with the same significance in every fit; the summary breaks ties between patients by the adjusted p-value rather than by the order of the patient keys.

@@ -113,7 +113,8 @@ design_contrasts <- function(d, split_pairs, with_demographics = FALSE) {
   # the lever does not change the model, and the main configuration includes them.
   sp <- d[d$group != "CONTROL", ]
   sp$run <- droplevels(factor(sp$run))
-  sp$sex <- droplevels(factor(sp$sex))
+  # without the clinical table the first form cannot be built and the next is used
+  if ("sex" %in% names(sp)) sp$sex <- droplevels(factor(sp$sex))
   sp$g <- factor(sp$time, levels = c("BEFORE", "AFTER"))
   s[["AFTER_vs_BEFORE_unpaired"]] <- list(
     col = sp, grupos = "g", usa_demografia = TRUE,

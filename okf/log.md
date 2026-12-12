@@ -2,6 +2,11 @@
 
 Reverse chronological order.
 
+## 2026-12-12 — stage 05-differential-expression: influence of each patient verified
+
+- Each patient removed in turn, with all of their samples, in the main configuration and every aligner, for five contrasts. Every fit has the same significance and n as in the analysis of the authors.
+- The summary gives the worst case among tied patients, chosen by the adjusted p-value, and how many patients are tied; the earlier summary broke ties by the order of the patient keys.
+
 ## 2026-12-12 — stage 05-differential-expression: multiverse verified
 
 - DESeq2 over every contrast and every combination of counting unit, gene universe, normalization, aligner and demographic adjustment. The claims table has the same claims, configurations, verdicts and sample counts as the analysis of the article; effect sizes and adjusted p-values differ only in the fourth decimal, where the counts of stage 03 differ by a few read pairs.

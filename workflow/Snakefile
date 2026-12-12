@@ -21,6 +21,7 @@ rule all:
                unit=["amplicons", "panel-genes", "off-target-genes"]),
         # needs the clinical table, which is not public: see data/README.md
         "results/tables/multiverse-claims.tsv",
+        "results/tables/influence-summary.tsv",
 
 
 rule check_samples:
@@ -246,4 +247,23 @@ rule multiverse:
         "Rscript {input.scripts[0]} --counts results/counts --samples {input.samples} "
         "--clinical {params.clinical} --outdir results/differential "
         "--claims {output.claims} --cores {threads}"
+
+
+rule influence:
+    """Leave-one-patient-out on the main configuration of the multiverse, in every
+    aligner (stage 05). Needs no clinical data."""
+    input:
+        counts=expand("results/counts/{aligner}/amplicons.tsv", aligner=config["aligners"]),
+        samples="config/samples.tsv",
+        scripts=["workflow/scripts/05-differential-expression/influence.R",
+                 "workflow/scripts/05-differential-expression/contrasts.R"],
+    output:
+        summary="results/tables/influence-summary.tsv",
+        detail="results/differential/influence-by-patient.csv.gz",
+    threads: 9
+    conda:
+        "../envs/analysis-r.yml"
+    shell:
+        "Rscript {input.scripts[0]} --counts results/counts --samples {input.samples} "
+        "--detail {output.detail} --summary {output.summary} --cores {threads}"
 
