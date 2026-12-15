@@ -1,0 +1,31 @@
+Contrast	Model	Design	Samples (n)	Cases / controls	log2 fold-change, median (range)	Adjusted p-value, median (range)	Aligners of 9 with adjusted p < 0.05
+OSA baseline vs control	Reference	~ run + group	50	19 / 31	1.24 (1.20–1.30)	0.046 (0.026–0.069)	6
+OSA baseline vs control	+ age, sex	~ run + sex + age + group	50	19 / 31	1.32 (1.29–1.39)	0.036 (0.019–0.049)	9
+OSA baseline vs control	+ BMI	~ run + BMI + group	50	19 / 31	1.74 (1.69–1.83)	0.073 (0.067–0.123)	0
+OSA baseline vs control	+ age, sex, BMI	~ run + sex + age + BMI + group	50	19 / 31	1.43 (1.37–1.51)	0.229 (0.208–0.263)	0
+OSA baseline vs control	+ HBB fraction	~ run + HBB fraction + group	50	19 / 31	1.01 (0.97–1.13)	0.164 (0.074–0.181)	0
+OSA baseline vs control	All covariates	~ run + sex + age + BMI + HBB fraction + group	50	19 / 31	1.41 (1.30–1.52)	0.138 (0.107–0.184)	0
+after vs control	Reference	~ run + group	57	26 / 31	1.06 (1.04–1.08)	0.021 (0.014–0.027)	9
+after vs control	+ age, sex	~ run + sex + age + group	57	26 / 31	0.99 (0.97–1.01)	0.041 (0.026–0.052)	8
+after vs control	+ BMI	~ run + BMI + group	57	26 / 31	1.14 (1.12–1.16)	0.202 (0.126–0.240)	0
+after vs control	+ age, sex, BMI	~ run + sex + age + BMI + group	57	26 / 31	1.06 (1.02–1.08)	0.262 (0.189–0.371)	0
+after vs control	+ HBB fraction	~ run + HBB fraction + group	57	26 / 31	0.98 (0.96–1.00)	0.038 (0.023–0.043)	9
+after vs control	All covariates	~ run + sex + age + BMI + HBB fraction + group	57	26 / 31	0.82 (0.77–0.85)	0.324 (0.285–0.425)	0
+before vs control	Reference	~ run + group	62	31 / 31	0.91 (0.88–0.96)	0.248 (0.169–0.352)	0
+before vs control	+ age, sex	~ run + sex + age + group	62	31 / 31	0.94 (0.90–0.98)	0.220 (0.158–0.308)	0
+before vs control	+ BMI	~ run + BMI + group	62	31 / 31	0.42 (0.39–0.45)	0.881 (0.857–0.927)	0
+before vs control	+ age, sex, BMI	~ run + sex + age + BMI + group	62	31 / 31	0.13 (0.09–0.15)	0.878 (0.862–0.957)	0
+before vs control	+ HBB fraction	~ run + HBB fraction + group	62	31 / 31	0.73 (0.71–0.80)	0.426 (0.325–0.590)	0
+before vs control	All covariates	~ run + sex + age + BMI + HBB fraction + group	62	31 / 31	0.33 (0.29–0.38)	0.964 (0.774–0.983)	0
+COPD baseline vs control	Reference	~ run + group	40	9 / 31	0.13 (0.08–0.15)	0.914 (0.889–0.955)	0
+COPD baseline vs control	+ age, sex	~ run + sex + age + group	40	9 / 31	-0.12 (-0.19–-0.10)	0.937 (0.849–0.981)	0
+COPD baseline vs control	+ BMI	~ run + BMI + group	40	9 / 31	-0.01 (-0.08–0.00)	0.988 (0.939–0.999)	0
+COPD baseline vs control	+ age, sex, BMI	~ run + sex + age + BMI + group	40	9 / 31	-0.17 (-0.25–-0.15)	0.876 (0.769–0.954)	0
+COPD baseline vs control	+ HBB fraction	~ run + HBB fraction + group	40	9 / 31	0.16 (0.10–0.22)	0.817 (0.773–0.975)	0
+COPD baseline vs control	All covariates	~ run + sex + age + BMI + HBB fraction + group	40	9 / 31	-0.19 (-0.27–-0.14)	0.823 (0.715–0.931)	0
+ILD baseline vs control	Reference	~ run + group	34	3 / 31	-0.54 (-0.56–-0.52)	0.801 (0.711–0.842)	0
+ILD baseline vs control	+ age, sex	~ run + sex + age + group	34	3 / 31	-0.75 (-0.77–-0.73)	0.776 (0.614–0.894)	0
+ILD baseline vs control	+ BMI	~ run + BMI + group	34	3 / 31	-0.43 (-0.45–-0.40)	0.845 (0.784–0.878)	0
+ILD baseline vs control	+ age, sex, BMI	~ run + sex + age + BMI + group	34	3 / 31	-0.62 (-0.65–-0.60)	0.868 (0.798–0.883)	0
+ILD baseline vs control	+ HBB fraction	~ run + HBB fraction + group	34	3 / 31	-0.52 (-0.55–-0.49)	0.811 (0.744–0.869)	0
+ILD baseline vs control	All covariates	~ run + sex + age + BMI + HBB fraction + group	34	3 / 31	-0.68 (-0.71–-0.65)	0.676 (0.594–0.799)	0

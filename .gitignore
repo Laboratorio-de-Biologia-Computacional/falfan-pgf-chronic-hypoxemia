@@ -29,3 +29,5 @@ results/counts/*/featurecounts-*
 results/counts/*/logs/
 results/differential/
 results/panel/
+# TIFF copies of the figures, for the journal (the PNG is versioned)
+results/figures/*.tiff

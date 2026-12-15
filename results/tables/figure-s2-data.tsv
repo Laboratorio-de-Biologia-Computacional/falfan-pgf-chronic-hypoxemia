@@ -1,0 +1,4 @@
+diagnosis	contrast	patients	samples	rises	log2fc	padj	min_detectable_fold	model
+COPD	paired_COPD	5	10	2	-0.1513	0.8938	4.87	~person + time
+OSA	paired_OSA	18	36	7	-0.0732	0.9607	1.97	~person + time
+ILD	paired_ILD	2	4	1	0.81	0.7928	22.78	~person + time

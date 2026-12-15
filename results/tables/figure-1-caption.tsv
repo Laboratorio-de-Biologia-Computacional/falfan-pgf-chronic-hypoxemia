@@ -1,0 +1,17 @@
+item	pc	value
+variance_pct	PC1	18.695
+variance_pct	PC2	13.819
+p_run	PC1	0.9167
+p_run	PC2	0.4012
+p_diagnosis	PC1	0.05597
+p_diagnosis	PC2	0.002468
+p_depth	PC1	0.5954
+p_depth	PC2	0.8869
+p_hbb_fraction	PC1	8.915e-05
+p_hbb_fraction	PC2	0.1757
+n_control		31
+n_copd		16
+n_osa		40
+n_ild		5
+n_before		33
+n_after		28

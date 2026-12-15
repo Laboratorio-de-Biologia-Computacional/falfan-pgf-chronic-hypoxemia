@@ -2,6 +2,12 @@
 
 Reverse chronological order.
 
+## 2026-12-15 — stage 07-figures-tables verified
+
+- Figures 1, 2, S1 and S2 and Tables S1, S2 and S4 are drawn from the tables of stages 05 and 06; each figure writes the values it draws to a table. Compared with the submitted figures and workbook: the same values in every figure, Table S4 identical, and Tables S1 and S2 equal up to the fourth decimal where the counts of stage 03 differ.
+- `multiple-testing.tsv` now keeps six significant digits instead of four, so that the tables built on it do not round twice. Its values are otherwise unchanged.
+- On the compute server the figures use Liberation Sans, which has the metrics of Arial.
+
 ## 2026-12-15 — stage 05-differential-expression verified
 
 - `permutation` finished and equals the authors' analysis in every contrast and gene; PGF in the follow-up against the controls: permutation p-value 0.019, Benjamini-Hochberg 0.152.

@@ -65,9 +65,9 @@ def main():
     t["contrast"] = pd.Categorical(t.contrast, SEVEN, ordered=True)
     t = t.sort_values(["contrast", "p"])
     for c in ["base_mean", "log2fc", "lfc_se", "min_detectable_fold"]:
-        t[c] = t[c].round(4)
+        t[c] = t[c].round(6)
     for c in ["p", "padj_contrast", "padj_all_tests"]:
-        t[c] = t[c].map(lambda v: f"{v:.4g}")
+        t[c] = t[c].map(lambda v: f"{v:.6g}")
     t.to_csv(out, sep="\t", index=False)
     print(t[t.gene == "PGF"].to_string(index=False))
     print(f"significant across the 210 tests (median): {(t.padj_all_tests.astype(float) < 0.05).sum()}")

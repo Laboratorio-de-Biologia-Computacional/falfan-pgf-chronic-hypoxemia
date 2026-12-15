@@ -1,0 +1,211 @@
+Contrast	Gene	Samples (n)	Mean normalized count	log2 fold-change	Nominal p-value	Adjusted p-value, within contrast (30 tests)	Adjusted p-value, all 210 tests	Aligners of 9 with nominal p < 0.05	Aligners of 9 with adjusted p < 0.05	Configurations with adjusted p < 0.05	Configurations tested	Detectable fold-change	Block
+after vs control	PGF	57	22.052353	1.056409	0.000683611	0.0205083	0.134491	9	9	109	144	1.830948	1 confirmatory
+OSA baseline vs control	PGF	50	25.512984	1.235142	0.00152657	0.0457971	0.143657	9	6	119	144	2.133269	1 confirmatory
+after vs control	EGLN1	57	26753.76227	0.251772	0.00388207	0.058231	0.182829	9	3	32	144	1.186139	2 exploratory, with power
+ILD baseline vs control	HIF1A	34	17069.32095	0.453636	0.00391768	0.11753	0.182829	9	0	0	144	1.3569	2 exploratory, with power
+COPD baseline vs control	VEGFB	40	3193.719611	-0.47801	0.00436732	0.12418	0.187939	9	0	1	144	1.384941	2 exploratory, with power
+after vs control	PDGFB	57	280.826858	-0.448647	0.00817918	0.0741918	0.208874	9	0	8	144	1.387398	2 exploratory, with power
+before vs control	PGF	62	27.582046	0.911014	0.00825344	0.247603	0.208874	9	0	6	144	1.963273	2 exploratory, with power
+COPD baseline vs control	LDHA	40	12668.500592	-0.34527	0.00883538	0.132531	0.211389	9	0	1	144	1.293064	2 exploratory, with power
+OSA baseline vs control	ADM	50	2489.275959	0.441812	0.0102906	0.121645	0.211389	9	0	0	144	1.398196	2 exploratory, with power
+OSA baseline vs control	IL1B	50	7881.931336	0.299239	0.0121645	0.121645	0.218388	9	0	0	144	1.261194	2 exploratory, with power
+paired, split pairs dropped	EGLN1	36	24894.533226	0.176861	0.01293	0.3879	0.218388	9	0	1	72	1.148081	2 exploratory, with power
+after vs control	IL1B	57	7972.208416	0.287631	0.0130221	0.0971299	0.218388	9	0	1	144	1.253205	2 exploratory, with power
+paired after vs before	EGLN1	50	28817.778575	0.158987	0.0149322	0.367322	0.241212	9	0	0	72	1.130973	2 exploratory, with power
+COPD baseline vs control	VEGFA	40	604.488191	0.324243	0.0184533	0.17572	0.268299	9	0	0	144	1.299448	2 exploratory, with power
+after vs control	ADM	57	2471.956675	0.388136	0.0192723	0.115634	0.269813	9	0	0	144	1.379782	2 exploratory, with power
+COPD baseline vs control	EMC8	40	2499.991703	-0.267033	0.0269379	0.202034	0.347391	9	0	0	144	1.26322	2 exploratory, with power
+paired after vs before	PDGFB	50	244.948925	-0.213127	0.0361784	0.542676	0.412866	9	0	0	72	1.218069	2 exploratory, with power
+before vs control	ADM	62	2708.406057	0.308686	0.04113	0.397806	0.422526	8	0	0	144	1.340923	2 exploratory, with power
+before vs control	IL1B	62	8530.326714	0.211686	0.0427667	0.397806	0.422526	8	0	0	144	1.224948	2 exploratory, with power
+after vs control	VEGFA	57	525.620589	0.208384	0.0460378	0.191067	0.422526	7	0	1	144	1.224728	2 exploratory, with power
+COPD baseline vs control	HBB	40	467936.63325	-0.524932	0.0469557	0.273183	0.429703	7	0	0	144	1.671718	2 exploratory, with power
+paired, split pairs dropped	ADM	36	2193.164004	0.22857	0.0471847	0.62484	0.429703	5	0	0	72	1.248783	2 exploratory, with power
+after vs control	EPO	57	3.278425	-0.614629	0.0493111	0.185556	0.429703	5	0	0	72	1.840572	2 exploratory, with power
+after vs control	HIF3A	57	0.796465	1.483538	0.0509513	0.203718	0.429703	4	0	0	72	4.194067	4 no nominal signal
+OSA baseline vs control	PDGFA	50	700.818183	-0.378007	0.0530627	0.318376	0.435287	2	0	0	144	1.465708	4 no nominal signal
+before vs control	VEGFA	62	599.599875	0.186908	0.0588491	0.397806	0.436769	2	0	0	144	1.211504	4 no nominal signal
+OSA baseline vs control	PDGFB	50	298.513648	-0.345447	0.0515038	0.327257	0.441847	2	0	0	144	1.411261	4 no nominal signal
+COPD baseline vs control	CXCR4	40	32670.193876	-0.242903	0.0556729	0.281117	0.454187	1	0	0	144	1.280556	4 no nominal signal
+ILD baseline vs control	EPAS1	34	64.304451	0.594067	0.0645932	0.627349	0.459257	0	0	0	144	1.871613	4 no nominal signal
+ILD baseline vs control	PRKG1	34	75.069134	0.996977	0.0669738	0.627349	0.459257	0	0	0	144	2.863019	4 no nominal signal
+before vs control	PDGFB	62	339.588951	-0.279851	0.0690364	0.407185	0.47843	0	0	0	144	1.348029	4 no nominal signal
+COPD baseline vs control	CXCL12	40	3.351522	-0.971769	0.0725613	0.310977	0.487133	0	0	0	72	2.851591	4 no nominal signal
+paired, split pairs dropped	VHL	36	10026.412122	-0.126095	0.0679806	0.62484	0.503761	1	0	0	72	1.143492	4 no nominal signal
+ILD baseline vs control	EMC8	34	2346.106885	-0.329298	0.0840602	0.630451	0.506277	0	0	0	144	1.459382	4 no nominal signal
+before vs control	HMOX1	62	13621.503163	-0.179469	0.0856366	0.426781	0.513819	0	0	0	144	1.226043	4 no nominal signal
+OSA baseline vs control	EGLN1	50	25707.653254	0.14399	0.0935729	0.368371	0.514272	0	0	0	144	1.179677	4 no nominal signal
+OSA baseline vs control	VEGFA	50	525.201967	0.18197	0.0910577	0.373226	0.523177	0	0	0	144	1.233168	4 no nominal signal
+OSA baseline vs control	COPS5	50	2116.259244	0.112639	0.0997502	0.368371	0.537117	0	0	0	144	1.142669	4 no nominal signal
+paired, split pairs dropped	PDGFB	36	209.221821	-0.211852	0.106697	0.643609	0.551075	0	0	0	72	1.287415	4 no nominal signal
+after vs control	PDGFA	57	709.684856	-0.276946	0.109527	0.365089	0.560991	0	0	0	144	1.38853	4 no nominal signal
+OSA baseline vs control	HMOX1	50	12206.724096	-0.182981	0.11223	0.374287	0.561431	0	0	0	144	1.252432	4 no nominal signal
+paired after vs before	CXCR4	50	30913.977364	0.153649	0.112264	0.770784	0.562809	0	0	0	72	1.205833	4 no nominal signal
+paired after vs before	LDHA	50	11048.326646	0.105271	0.115708	0.762206	0.562809	1	0	0	72	1.14066	4 no nominal signal
+after vs control	NRP2	57	52.935014	-0.255463	0.129749	0.389246	0.581502	0	0	0	144	1.37881	4 no nominal signal
+before vs control	PDGFA	62	789.892667	-0.261748	0.124634	0.456499	0.589545	0	0	0	144	1.392759	4 no nominal signal
+paired, split pairs dropped	ACE	36	141.296251	-0.239263	0.13351	0.661774	0.611676	0	0	0	72	1.361632	4 no nominal signal
+before vs control	EGLN1	62	28385.951534	0.107317	0.137322	0.465737	0.611676	0	0	0	144	1.150479	4 no nominal signal
+before vs control	VEGFB	62	3087.689055	-0.1806	0.153161	0.477589	0.641221	0	0	0	144	1.277608	4 no nominal signal
+paired, split pairs dropped	HIF1A	36	13604.641409	0.103215	0.154483	0.6539	0.641221	0	0	0	72	1.154896	4 no nominal signal
+COPD baseline vs control	COPS5	40	2290.24219	-0.14242	0.158779	0.595133	0.646955	0	0	0	144	1.21916	4 no nominal signal
+before vs control	EPO	62	3.866416	-0.40885	0.152406	0.470012	0.658016	0	0	0	72	1.751069	4 no nominal signal
+before vs control	LDHA	62	12341.968423	-0.110413	0.167067	0.477589	0.663216	0	0	0	144	1.167661	4 no nominal signal
+paired, split pairs dropped	PTGS2	36	2776.402674	0.110246	0.190919	0.6539	0.686872	0	0	0	72	1.176493	4 no nominal signal
+paired after vs before	NRP2	50	51.563722	-0.19528	0.199378	0.770784	0.701152	0	0	0	72	1.346062	4 no nominal signal
+paired after vs before	ADM	50	2726.18281	0.143197	0.181839	0.770784	0.703195	0	0	0	72	1.236132	4 no nominal signal
+ILD baseline vs control	VHL	34	11752.142088	-0.201891	0.187825	0.800903	0.70565	0	0	0	144	1.360279	4 no nominal signal
+COPD baseline vs control	EPO	40	4.395123	-0.583535	0.192874	0.661896	0.7181	0	0	0	72	2.325676	4 no nominal signal
+ILD baseline vs control	EPO	34	4.14598	-0.880348	0.203899	0.800903	0.7181	0	0	0	72	3.871458	4 no nominal signal
+paired after vs before	POLR2A	50	18892.571745	0.184793	0.206606	0.770784	0.7181	0	0	0	72	1.332515	4 no nominal signal
+paired, split pairs dropped	CXCR4	36	27819.293655	0.1302	0.222152	0.696589	0.7181	0	0	0	72	1.233456	4 no nominal signal
+paired after vs before	HIF1A	50	16027.456603	0.07513	0.228814	0.797777	0.7181	0	0	0	72	1.128811	4 no nominal signal
+ILD baseline vs control	COPS5	34	2161.600894	-0.19466	0.21301	0.800903	0.719617	0	0	0	144	1.354419	4 no nominal signal
+after vs control	EPAS1	57	61.022547	0.203046	0.222896	0.607897	0.722731	0	0	0	144	1.380446	4 no nominal signal
+paired, split pairs dropped	IL1B	36	7470.08589	0.109544	0.226901	0.676194	0.722731	0	0	0	72	1.191592	4 no nominal signal
+ILD baseline vs control	VEGFB	34	3077.113376	-0.332482	0.22313	0.800903	0.737819	0	0	0	144	1.704838	4 no nominal signal
+paired, split pairs dropped	VEGFB	36	2132.163523	-0.146336	0.23599	0.733029	0.762206	0	0	0	72	1.270037	4 no nominal signal
+paired, split pairs dropped	PGF	36	26.752055	-0.433224	0.219766	0.733029	0.773604	0	0	0	72	2.018536	4 no nominal signal
+paired after vs before	ACE	50	160.50753	-0.15019	0.254069	0.770784	0.779847	0	0	0	72	1.2893	4 no nominal signal
+paired after vs before	PDGFA	50	667.279975	0.161717	0.247595	0.770784	0.789667	0	0	0	72	1.31534	4 no nominal signal
+ILD baseline vs control	CXCR4	34	31396.579946	-0.24238	0.258948	0.799022	0.792301	0	0	0	144	1.520162	4 no nominal signal
+after vs control	HMOX1	57	12305.41908	-0.128584	0.270541	0.676352	0.808999	0	0	0	144	1.251217	4 no nominal signal
+before vs control	CXCR4	62	32442.800936	-0.089016	0.27463	0.688547	0.811006	0	0	0	144	1.1721	4 no nominal signal
+OSA baseline vs control	NOX1	50	0.866931	0.85107	0.279141	0.822367	0.814162	0	0	0	72	4.613398	4 no nominal signal
+paired after vs before	COPS5	50	2019.115271	-0.126314	0.28392	0.797777	0.817519	0	0	0	72	1.259515	4 no nominal signal
+ILD baseline vs control	PDGFB	34	342.427107	-0.411305	0.292781	0.800903	0.817927	0	0	0	144	2.125056	4 no nominal signal
+COPD baseline vs control	ANGPT1	40	716.732452	0.269876	0.294738	0.791097	0.819689	0	0	0	144	1.652866	4 no nominal signal
+COPD baseline vs control	IGF2	40	0.50999	-1.476254	0.318564	0.802093	0.826975	0	0	0	72	15.838294	4 no nominal signal
+COPD baseline vs control	ACE	40	180.894889	-0.279325	0.323711	0.802093	0.849406	0	0	0	144	1.733253	4 no nominal signal
+after vs control	VEGFB	57	2802.139476	-0.135082	0.313089	0.722514	0.850918	0	0	0	144	1.299305	4 no nominal signal
+OSA baseline vs control	HIF3A	50	0.501971	0.738958	0.34357	0.865397	0.850918	0	0	0	72	4.076232	4 no nominal signal
+OSA baseline vs control	EPO	50	3.653187	-0.301036	0.339002	0.862354	0.85577	0	0	0	72	1.849815	4 no nominal signal
+ILD baseline vs control	PGF	34	15.549721	-0.544831	0.329735	0.800903	0.860106	0	0	0	144	2.999678	4 no nominal signal
+ILD baseline vs control	CXCL12	34	3.365923	-0.810189	0.331078	0.800903	0.860106	0	0	0	72	5.010674	4 no nominal signal
+paired, split pairs dropped	CXCL12	36	2.565254	-0.537184	0.326584	0.749811	0.862577	0	0	0	36	2.883755	4 no nominal signal
+COPD baseline vs control	HIF1A	40	17881.324622	0.086731	0.351013	0.79452	0.862577	0	0	0	144	1.195717	4 no nominal signal
+paired, split pairs dropped	COPS5	36	1680.110787	-0.11503	0.376334	0.751578	0.875988	0	0	0	72	1.285873	4 no nominal signal
+OSA baseline vs control	POLR2A	50	16854.608562	-0.094465	0.377776	0.877085	0.875988	0	0	0	144	1.230887	4 no nominal signal
+paired, split pairs dropped	POLR2A	36	16179.237911	0.128397	0.391575	0.755657	0.876097	0	0	0	72	1.339909	4 no nominal signal
+ILD baseline vs control	HBB	34	469602.720361	-0.392757	0.376769	0.800903	0.877244	0	0	0	144	2.371756	4 no nominal signal
+COPD baseline vs control	NOX1	40	0.691527	-1.035707	0.390448	0.809044	0.877244	0	0	0	72	10.743528	4 no nominal signal
+after vs control	IGF2	57	0.509326	-0.828352	0.394376	0.834511	0.877244	0	0	0	72	6.494347	4 no nominal signal
+ILD baseline vs control	IGF2	34	0.629545	1.606128	0.397434	0.814068	0.889332	0	0	0	72	45.612843	4 no nominal signal
+before vs control	POLR2A	62	19143.712135	-0.085713	0.39749	0.837759	0.889332	0	0	0	144	1.217325	4 no nominal signal
+COPD baseline vs control	HMOX1	40	14476.619867	-0.155356	0.403047	0.809044	0.889332	0	0	0	144	1.43276	4 no nominal signal
+paired, split pairs dropped	EMC8	36	1813.878596	-0.080067	0.402428	0.752667	0.891345	0	0	0	72	1.206045	4 no nominal signal
+paired after vs before	HMOX1	50	11800.697802	0.059542	0.411097	0.912749	0.891345	0	0	0	72	1.148057	4 no nominal signal
+ILD baseline vs control	LDHA	34	12241.223661	-0.15996	0.429872	0.799022	0.897154	0	0	0	144	1.486192	4 no nominal signal
+paired after vs before	IL1B	50	8982.076172	0.0781	0.423031	0.912749	0.902542	0	0	0	72	1.200301	4 no nominal signal
+ILD baseline vs control	NOX1	34	0.823062	1.117313	0.448672	0.801516	0.907893	0	0	0	72	16.306608	4 no nominal signal
+ILD baseline vs control	NRP2	34	60.179523	-0.29225	0.450197	0.812791	0.907893	0	0	0	144	2.106756	4 no nominal signal
+OSA baseline vs control	HIF1A	50	15458.103871	-0.052841	0.457824	0.896703	0.911787	0	0	0	144	1.148129	4 no nominal signal
+paired, split pairs dropped	LDHA	36	9122.513161	0.060435	0.466127	0.822576	0.914591	0	0	0	72	1.17762	4 no nominal signal
+before vs control	EPAS1	62	65.789851	0.092447	0.451186	0.837759	0.919329	0	0	0	144	1.278852	4 no nominal signal
+before vs control	EMC8	62	2471.567018	-0.064998	0.474065	0.837759	0.919329	0	0	0	144	1.191501	4 no nominal signal
+after vs control	ACE	57	158.689461	-0.162105	0.470432	0.855789	0.927192	0	0	0	144	1.545283	4 no nominal signal
+after vs control	CXCL12	57	2.890312	-0.270364	0.473528	0.850635	0.93059	0	0	0	72	2.054369	4 no nominal signal
+before vs control	CXCL12	62	3.466643	-0.243858	0.461032	0.852929	0.930664	0	0	0	72	1.907311	4 no nominal signal
+before vs control	HBB	62	513698.982022	-0.129659	0.49298	0.852929	0.942272	0	0	0	144	1.450702	4 no nominal signal
+COPD baseline vs control	EPAS1	40	67.79548	0.131907	0.48945	0.878869	0.947387	0	0	0	144	1.437257	4 no nominal signal
+paired after vs before	PTGS2	50	3388.929322	0.047807	0.503474	0.916	0.947387	0	0	0	72	1.147712	4 no nominal signal
+paired after vs before	ARNT2	50	8.216351	-0.252146	0.516359	0.923318	0.947387	0	0	0	36	2.175457	4 no nominal signal
+COPD baseline vs control	PRKG1	40	76.099859	0.219861	0.528632	0.878869	0.947387	0	0	0	144	1.958	4 no nominal signal
+paired after vs before	VHL	50	11858.906412	-0.040362	0.536197	0.938378	0.947387	0	0	0	72	1.138141	4 no nominal signal
+before vs control	NRP2	62	61.288392	-0.079308	0.553576	0.869902	0.947387	0	0	0	144	1.297749	4 no nominal signal
+before vs control	NOX1	62	0.884923	0.450833	0.555911	0.852929	0.947387	0	0	0	72	4.270803	4 no nominal signal
+paired after vs before	VEGFA	50	567.2412	-0.051513	0.572636	0.953879	0.947387	0	0	0	72	1.193683	4 no nominal signal
+paired after vs before	ANGPT1	50	591.207985	-0.064585	0.527763	0.938378	0.951604	0	0	0	72	1.219589	4 no nominal signal
+after vs control	HBB	57	465718.57393	0.119657	0.513862	0.873796	0.955013	0	0	0	144	1.442454	4 no nominal signal
+paired after vs before	EPO	50	2.663895	-0.36669	0.555499	0.938378	0.955013	0	0	0	36	2.9631	4 no nominal signal
+ILD baseline vs control	POLR2A	34	18549.196291	-0.14701	0.557192	0.897767	0.955013	0	0	0	144	1.631466	4 no nominal signal
+after vs control	ARNT2	57	7.960631	-0.310754	0.557969	0.873796	0.955013	0	0	0	72	2.799528	4 no nominal signal
+COPD baseline vs control	PTGS2	40	3892.690965	0.092862	0.558006	0.878869	0.955013	0	0	0	144	1.361141	4 no nominal signal
+paired, split pairs dropped	NRP2	36	45.648725	-0.103614	0.590388	0.887095	0.955013	0	0	0	72	1.445838	4 no nominal signal
+after vs control	NOX1	57	0.936574	0.309424	0.654528	0.879286	0.955013	0	0	0	72	3.852056	4 no nominal signal
+paired, split pairs dropped	VEGFA	36	469.783994	-0.050364	0.668648	0.888394	0.955013	0	0	0	72	1.25782	4 no nominal signal
+COPD baseline vs control	EDN1	40	327.452202	-0.101954	0.533987	0.883015	0.955181	0	0	0	144	1.369287	4 no nominal signal
+after vs control	POLR2A	57	18240.088345	0.07014	0.556881	0.873796	0.955817	0	0	0	144	1.262851	4 no nominal signal
+before vs control	HIF3A	62	0.567618	0.384054	0.59733	0.895996	0.955817	0	0	0	72	3.829471	4 no nominal signal
+paired, split pairs dropped	EPAS1	36	47.89937	0.114046	0.534128	0.874169	0.96083	0	0	0	72	1.427587	4 no nominal signal
+ILD baseline vs control	ADM	34	2428.930052	0.228916	0.573243	0.918389	0.96083	0	0	0	144	2.207641	4 no nominal signal
+OSA baseline vs control	VEGFB	50	2775.627439	-0.077988	0.609918	0.906209	0.96083	0	0	0	144	1.335785	4 no nominal signal
+after vs control	PTGS2	57	3267.39509	0.049084	0.647267	0.880853	0.96083	0	0	0	144	1.23257	4 no nominal signal
+after vs control	EMC8	57	2193.662813	-0.036776	0.657188	0.884589	0.96083	0	0	0	144	1.176983	4 no nominal signal
+OSA baseline vs control	CXCR4	50	30276.920963	-0.039436	0.678181	0.926767	0.96083	0	0	0	144	1.200936	4 no nominal signal
+paired, split pairs dropped	EPO	36	2.253952	-0.331207	0.6931	0.884944	0.96083	0	0	0	36	4.109215	4 no nominal signal
+after vs control	HIF1A	57	15656.004776	0.022533	0.744285	0.884589	0.96083	0	0	0	144	1.140537	4 no nominal signal
+paired, split pairs dropped	ARNT2	36	7.800658	-0.109431	0.789949	0.88743	0.96083	0	0	0	36	2.285289	4 no nominal signal
+OSA baseline vs control	PRKG1	50	65.552232	-0.119818	0.648883	0.906209	0.967717	0	0	0	144	1.673591	4 no nominal signal
+paired after vs before	HIF3A	50	0.826318	0.786081	0.649751	0.953879	0.967717	0	0	0	36	28.778543	4 no nominal signal
+COPD baseline vs control	ADM	40	2582.169631	-0.105986	0.65762	0.914441	0.967717	0	0	0	144	1.590617	4 no nominal signal
+before vs control	ARNT2	62	8.660896	-0.199765	0.663326	0.94089	0.967717	0	0	0	72	2.418817	4 no nominal signal
+paired, split pairs dropped	ANGPT1	36	518.219424	-0.054329	0.667001	0.888394	0.967717	0	0	0	72	1.277657	4 no nominal signal
+OSA baseline vs control	VHL	50	11420.845535	0.028594	0.685179	0.906209	0.967717	0	0	0	144	1.146896	4 no nominal signal
+OSA baseline vs control	EDN1	50	290.121486	0.04755	0.694481	0.906209	0.967717	0	0	0	144	1.262886	4 no nominal signal
+paired, split pairs dropped	HBB	36	481953.334847	-0.095319	0.695493	0.892465	0.967717	0	0	0	72	1.60425	4 no nominal signal
+ILD baseline vs control	IL1B	34	7631.900323	0.09655	0.699024	0.942803	0.967717	0	0	0	144	1.609202	4 no nominal signal
+OSA baseline vs control	ACE	50	167.70058	0.097874	0.70486	0.906209	0.967717	0	0	0	144	1.642205	4 no nominal signal
+before vs control	HIF1A	62	17579.751313	0.02614	0.716616	0.955654	0.967717	0	0	0	144	1.149595	4 no nominal signal
+paired, split pairs dropped	EDN1	36	264.176549	-0.035446	0.719793	0.888394	0.967717	0	0	0	72	1.209255	4 no nominal signal
+COPD baseline vs control	PGF	40	18.778143	0.13067	0.722904	0.914441	0.967717	0	0	0	144	2.078727	4 no nominal signal
+OSA baseline vs control	ANGPT1	50	595.722045	-0.066053	0.724412	0.906209	0.967717	0	0	0	144	1.442459	4 no nominal signal
+paired after vs before	NOX1	50	1.061846	0.624224	0.728567	0.955438	0.967717	0	0	0	36	32.819773	4 no nominal signal
+OSA baseline vs control	NRP2	50	56.6272	-0.053819	0.732525	0.906209	0.967717	0	0	0	144	1.353599	4 no nominal signal
+after vs control	CXCR4	57	30473.883742	0.030041	0.736243	0.884589	0.967717	0	0	0	144	1.193614	4 no nominal signal
+ILD baseline vs control	ANGPT1	34	648.045323	0.144917	0.737396	0.947155	0.967717	0	0	0	144	2.304627	4 no nominal signal
+before vs control	COPS5	62	2278.705857	0.024119	0.739211	0.955654	0.967717	0	0	0	144	1.150979	4 no nominal signal
+paired, split pairs dropped	PDGFA	36	561.207608	0.054204	0.742565	0.907491	0.967717	0	0	0	72	1.377752	4 no nominal signal
+COPD baseline vs control	POLR2A	40	19705.718227	-0.054279	0.745236	0.914441	0.967717	0	0	0	144	1.379651	4 no nominal signal
+COPD baseline vs control	HIF3A	40	0.497023	-0.404948	0.759064	0.914441	0.967717	0	0	0	72	10.140517	4 no nominal signal
+OSA baseline vs control	HBB	50	498653.560366	0.067877	0.761551	0.906209	0.967717	0	0	0	144	1.54415	4 no nominal signal
+COPD baseline vs control	PDGFB	40	378.228431	-0.066925	0.767769	0.914441	0.967717	0	0	0	144	1.548093	4 no nominal signal
+paired after vs before	HBB	50	509613.13281	0.069452	0.768995	0.956835	0.967717	0	0	0	72	1.55804	4 no nominal signal
+paired after vs before	CXCL12	50	2.700622	-0.123328	0.785225	0.95566	0.967717	0	0	0	36	2.515626	4 no nominal signal
+paired, split pairs dropped	PRKG1	36	63.724419	0.065243	0.786168	0.907491	0.967717	0	0	0	72	1.591151	4 no nominal signal
+OSA baseline vs control	EMC8	50	2209.260465	0.027991	0.78691	0.906209	0.967717	0	0	0	144	1.222582	4 no nominal signal
+ILD baseline vs control	ACE	34	172.642531	-0.128249	0.786912	0.957856	0.967717	0	0	0	144	2.543792	4 no nominal signal
+ILD baseline vs control	HMOX1	34	13674.445985	-0.081202	0.788494	0.957856	0.967717	0	0	0	144	1.820082	4 no nominal signal
+before vs control	IGF2	62	0.57037	-0.24462	0.792611	0.958933	0.967717	0	0	0	72	5.663707	4 no nominal signal
+COPD baseline vs control	PDGFA	40	850.753049	-0.069498	0.794932	0.914441	0.967717	0	0	0	144	1.685167	4 no nominal signal
+OSA baseline vs control	CXCL12	50	3.341693	0.093591	0.801585	0.906209	0.967717	0	0	0	72	2.05947	4 no nominal signal
+before vs control	PTGS2	62	3749.894942	0.023963	0.809952	0.971942	0.967717	0	0	0	144	1.213758	4 no nominal signal
+after vs control	COPS5	57	2003.166033	-0.028907	0.734136	0.890318	0.969867	0	0	0	144	1.17924	4 no nominal signal
+ILD baseline vs control	EDN1	34	306.452491	-0.069281	0.804758	0.957856	0.969867	0	0	0	144	1.722801	4 no nominal signal
+ILD baseline vs control	PTGS2	34	3518.492354	-0.054833	0.832226	0.957856	0.969867	0	0	0	144	1.647813	4 no nominal signal
+COPD baseline vs control	VHL	40	12775.77641	0.01612	0.864926	0.926706	0.969867	0	0	0	144	1.201917	4 no nominal signal
+OSA baseline vs control	PTGS2	50	3258.713469	0.019976	0.867036	0.909194	0.969867	0	0	0	144	1.260576	4 no nominal signal
+OSA baseline vs control	EPAS1	50	58.335853	0.024672	0.870254	0.906209	0.971174	0	0	0	144	1.340962	4 no nominal signal
+ILD baseline vs control	VEGFA	34	530.479612	-0.039633	0.846661	0.957856	0.971578	0	0	0	144	1.521387	4 no nominal signal
+paired after vs before	EMC8	50	2253.112754	0.02466	0.790085	0.956835	0.975414	0	0	0	72	1.206847	4 no nominal signal
+ILD baseline vs control	EGLN1	34	26286.145523	0.050196	0.791714	0.96026	0.975414	0	0	0	144	1.444806	4 no nominal signal
+paired, split pairs dropped	NOX1	36	0.961531	0.423175	0.796449	0.907491	0.975414	0	0	0	36	23.587906	4 no nominal signal
+OSA baseline vs control	LDHA	50	11395.589345	-0.02198	0.800622	0.926767	0.975414	0	0	0	144	1.1854	4 no nominal signal
+COPD baseline vs control	IL1B	40	8045.039706	-0.033814	0.815307	0.923838	0.975414	0	0	0	144	1.324392	4 no nominal signal
+OSA baseline vs control	ARNT2	50	8.318405	-0.101461	0.852375	0.926767	0.975414	0	0	0	72	2.777436	4 no nominal signal
+paired after vs before	EDN1	50	306.477385	0.013618	0.85434	0.972201	0.975414	0	0	0	72	1.15757	4 no nominal signal
+COPD baseline vs control	ARNT2	40	8.634163	-0.079377	0.878137	0.93101	0.975414	0	0	0	72	3.599475	4 no nominal signal
+paired, split pairs dropped	HIF3A	36	0.440142	0.441517	0.879575	0.94394	0.975414	0	0	0	36	306.272341	4 no nominal signal
+before vs control	ACE	62	183.534985	-0.028448	0.894206	0.982006	0.975414	0	0	0	144	1.512266	4 no nominal signal
+paired after vs before	EPAS1	50	58.651926	0.019386	0.904469	0.974294	0.975414	0	0	0	72	1.360637	4 no nominal signal
+paired, split pairs dropped	HMOX1	36	9577.892479	0.009986	0.894585	0.948291	0.977407	0	0	0	72	1.157209	4 no nominal signal
+ILD baseline vs control	PDGFA	34	809.660517	0.05887	0.890708	0.960432	0.97767	0	0	0	144	2.295088	4 no nominal signal
+after vs control	LDHA	57	11348.459935	-0.018008	0.800741	0.890318	0.978429	0	0	0	144	1.173591	4 no nominal signal
+after vs control	VHL	57	11111.665992	-0.014209	0.823368	0.890318	0.978429	0	0	0	144	1.135829	4 no nominal signal
+after vs control	EDN1	57	287.278303	-0.023494	0.830963	0.890318	0.978429	0	0	0	144	1.236562	4 no nominal signal
+OSA baseline vs control	IGF2	50	0.56667	0.155405	0.876002	0.926767	0.978429	0	0	0	72	5.711145	4 no nominal signal
+after vs control	PRKG1	57	65.388288	-0.029331	0.904137	0.930676	0.978429	0	0	0	144	1.581407	4 no nominal signal
+paired after vs before	VEGFB	50	2696.803736	-0.01323	0.905785	0.978817	0.978699	0	0	0	72	1.244486	4 no nominal signal
+paired after vs before	IGF2	50	0.414288	-0.201691	0.945174	0.978817	0.980991	0	0	0	36	296.556237	4 no nominal signal
+paired, split pairs dropped	IGF2	36	0.417701	0.191459	0.948229	0.948291	0.980991	0	0	0	36	307.857922	4 no nominal signal
+before vs control	EDN1	62	327.169356	-0.009929	0.921793	0.982006	0.983113	0	0	0	144	1.21687	4 no nominal signal
+before vs control	VHL	62	12801.079944	0.005639	0.922463	0.981123	0.983113	0	0	0	144	1.122794	4 no nominal signal
+COPD baseline vs control	NRP2	40	64.026522	-0.020455	0.923698	0.948216	0.983113	0	0	0	144	1.55022	4 no nominal signal
+COPD baseline vs control	EGLN1	40	27942.550128	0.010448	0.927479	0.949531	0.983113	0	0	0	144	1.252832	4 no nominal signal
+before vs control	PRKG1	62	74.881462	-0.011173	0.9552	0.982006	0.983294	0	0	0	144	1.581192	4 no nominal signal
+ILD baseline vs control	ARNT2	34	8.300843	0.039419	0.959456	0.97386	0.983294	0	0	0	72	7.596759	4 no nominal signal
+paired after vs before	PRKG1	50	67.781035	-0.001335	0.968044	0.979861	0.983294	0	0	0	72	1.470106	4 no nominal signal
+before vs control	ANGPT1	62	681.869655	0.004572	0.953991	0.983235	0.987631	0	0	0	144	1.385383	4 no nominal signal
+after vs control	ANGPT1	57	591.670475	-0.01803	0.924964	0.943538	0.987751	0	0	0	144	1.443393	4 no nominal signal
+paired after vs before	PGF	50	36.293758	-0.003382	0.968053	0.978817	0.987751	0	0	0	72	1.778812	4 no nominal signal
+ILD baseline vs control	HIF3A	34	0.49616	0.008711	0.972084	0.983014	0.987751	0	0	0	72	34.308241	4 no nominal signal

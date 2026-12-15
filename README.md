@@ -44,7 +44,7 @@ Cylinders are data, rectangles are stages, parallelograms are inputs and outputs
 | `04-aligner-benchmark` | Compares the aligners: what each puts on the panel, recovery against the reads, products outside the panel | verified |
 | `05-differential-expression` | Sums the technical replicates; DESeq2 across the multiverse of configurations, influence of each patient, sensitivity models, PCA, permutation p-values, corrections over all the tests | verified |
 | `06-protein` | Paired tests of the immunoassays and protein–transcript correlations | verified |
-| `07-figures-tables` | Figures and supplementary tables of the article | pending |
+| `07-figures-tables` | Figures and supplementary tables of the article | verified |
 
 ### Repository layout
 
@@ -73,7 +73,7 @@ falfan-pgf-chronic-hypoxemia/
 4. Put the raw reads in `data/raw/` (see `workflow/scripts/01-data/README.md`).
 5. Run the workflow from the repository root: `snakemake --cores 4 all`.
 
-Only the stages already migrated run.
+Stages 05 and 07 also need the clinical table, which is not public (see `data/README.md`).
 
 ### Software
 

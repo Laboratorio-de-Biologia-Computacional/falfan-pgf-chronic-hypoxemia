@@ -33,6 +33,11 @@ rule all:
         "results/tables/multiple-testing.tsv",
         "results/tables/protein-paired.tsv",
         "results/tables/protein-transcript.tsv",
+        "results/figures/figure-1.png",
+        "results/figures/figure-2.png",
+        "results/figures/figure-s1.png",
+        "results/figures/figure-s2.png",
+        "results/tables/table-s1.tsv",
 
 
 rule check_samples:
@@ -545,3 +550,106 @@ rule protein_transcript:
     shell:
         "python {input.script} {input.data} {input.samples} {input.counts} "
         "{output.correlations} {output.by_run} {output.run}"
+
+
+FIG = "workflow/scripts/07-figures-tables/"
+
+
+rule figure_1:
+    """Figure 1: PCA of the 92 libraries, STAR, run removed (stage 07)."""
+    input:
+        components="results/tables/pca-components.tsv",
+        variance="results/tables/pca-variance.tsv",
+        associations="results/tables/pca-associations.tsv",
+        samples="config/samples.tsv",
+        scripts=[FIG + "figure-1.py", FIG + "common.py"],
+    output:
+        png="results/figures/figure-1.png",
+        tiff="results/figures/figure-1.tiff",
+        caption="results/tables/figure-1-caption.tsv",
+    conda:
+        "../envs/analysis-py.yml"
+    shell:
+        "python {input.scripts[0]} {input.components} {input.variance} "
+        "{input.associations} {input.samples} {output.png} {output.tiff} {output.caption}"
+
+
+rule figure_2:
+    """Figure 2: PGF by diagnosis, by time point and patient by patient (stage 07)."""
+    input:
+        counts="results/counts/star/amplicons.tsv",
+        samples="config/samples.tsv",
+        claims="results/tables/multiverse-claims.tsv",
+        scripts=[FIG + "figure-2.py", FIG + "common.py"],
+    output:
+        png="results/figures/figure-2.png",
+        tiff="results/figures/figure-2.tiff",
+        data="results/tables/figure-2-data.tsv",
+    conda:
+        "../envs/analysis-py.yml"
+    shell:
+        "python {input.scripts[0]} {input.counts} {input.samples} {input.claims} "
+        "{output.png} {output.tiff} {output.data}"
+
+
+rule figure_s1:
+    """Figure S1: the analysis workflow, every number read from the repository
+    (stage 07)."""
+    input:
+        samples="config/samples.tsv",
+        saf="config/panel/panel-GRCh38-amplicons.saf",
+        immunoassays="config/immunoassays.tsv",
+        claims="results/tables/multiverse-claims.tsv",
+        multiple_testing="results/tables/multiple-testing.tsv",
+        scripts=[FIG + "figure-s1.py", FIG + "common.py"],
+    output:
+        png="results/figures/figure-s1.png",
+        tiff="results/figures/figure-s1.tiff",
+        numbers="results/tables/figure-s1-numbers.tsv",
+    conda:
+        "../envs/analysis-py.yml"
+    shell:
+        "python {input.scripts[0]} {input.samples} {input.saf} {input.immunoassays} "
+        "{input.claims} {input.multiple_testing} {output.png} {output.tiff} {output.numbers}"
+
+
+rule figure_s2:
+    """Figure S2: PGF before and after oxygen by diagnosis, with the smallest
+    detectable change of each subgroup (stage 07)."""
+    input:
+        counts="results/counts/star/amplicons.tsv",
+        samples="config/samples.tsv",
+        claims="results/tables/multiverse-claims.tsv",
+        grid="results/differential/multiverse-grid.csv.gz",
+        scripts=[FIG + "figure-s2.py", FIG + "common.py"],
+    output:
+        png="results/figures/figure-s2.png",
+        tiff="results/figures/figure-s2.tiff",
+        data="results/tables/figure-s2-data.tsv",
+    conda:
+        "../envs/analysis-py.yml"
+    shell:
+        "python {input.scripts[0]} {input.counts} {input.samples} {input.claims} "
+        "{input.grid} {output.png} {output.tiff} {output.data}"
+
+
+rule supplementary_tables:
+    """Tables S1, S2 and S4 of the article; Table S3 is config/immunoassays.tsv
+    (stage 07)."""
+    input:
+        multiple_testing="results/tables/multiple-testing.tsv",
+        claims="results/tables/multiverse-claims.tsv",
+        summary="results/tables/sensitivity-summary.tsv",
+        detail="results/differential/sensitivity-by-model.csv.gz",
+        saf="config/panel/panel-GRCh38-amplicons.saf",
+        script=FIG + "tables.py",
+    output:
+        s1="results/tables/table-s1.tsv",
+        s2="results/tables/table-s2.tsv",
+        s4="results/tables/table-s4.tsv",
+        notes="results/tables/table-notes.tsv",
+    conda:
+        "../envs/analysis-py.yml"
+    shell:
+        "python {input.script} {input.multiple_testing} {input.claims} {input.summary} "
+        "{input.detail} {input.saf} {output.s1} {output.s2} {output.s4} {output.notes}"

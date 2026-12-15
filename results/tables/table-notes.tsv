@@ -1,0 +1,14 @@
+table	item	value
+S1	n_COPD_baseline_vs_CONTROL	40
+S1	n_OSA_baseline_vs_CONTROL	50
+S1	n_ILD_baseline_vs_CONTROL	34
+S1	n_BEFORE_vs_CONTROL	62
+S1	n_paired_AFTER_vs_BEFORE	50
+S1	n_AFTER_vs_CONTROL	57
+S1	shown_in_table_2	10
+S2	block 4 no nominal signal	187
+S2	block 2 exploratory, with power	21
+S2	block 1 confirmatory	2
+S2	within_contrast_below_0.05	2
+S2	all_210_below_0.05	0
+S4	other_gene_cells_robust	0
