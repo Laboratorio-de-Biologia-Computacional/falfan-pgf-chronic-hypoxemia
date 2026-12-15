@@ -2,6 +2,10 @@
 
 Reverse chronological order.
 
+## 2026-12-14 — stage 04-aligner-benchmark: the panel by aligner
+
+- `panel_by_aligner` summarizes the counts of stage 03 by aligner. NOS1 and NOS2 equal the Results for the nine aligners of the analysis; the LDHA range of the Results (0.02% to 4.1%) is not reproduced (0.05% to 3.6% in the amplicon unit) and is reported to the authors. Recovery against the reads, products outside the panel and pseudogene identity are pending.
+
 ## 2026-12-12 — stage 05-differential-expression: influence of each patient verified
 
 - Each patient removed in turn, with all of their samples, in the main configuration and every aligner, for five contrasts. Every fit has the same significance and n as in the analysis of the authors.

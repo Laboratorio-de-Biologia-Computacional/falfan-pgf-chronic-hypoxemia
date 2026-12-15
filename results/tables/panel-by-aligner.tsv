@@ -1,0 +1,11 @@
+aligner	used_in_analysis	libraries	panel_read_pairs	assigned_pct	hbb_pct_of_panel	ldha_pct_of_panel_amplicon	ldha_pct_of_panel_gene	nos1_read_pairs	nos1_libraries	nos2_read_pairs	nos2_libraries	amplicons_without_pairs
+bwa	True	96	77115374	92.1	64.99	2.641	2.623	0	0	6	4	NOS1
+minimap2	True	96	59169304	83.5	63.35	3.418	3.332	0	0	4	2	NOS1
+bbmap	True	96	57769174	93.36	64.19	3.523	3.427	0	0	4	2	NOS1
+star	True	96	57403687	99.0	64.34	3.58	3.559	0	0	4	2	NOS1
+magicblast	True	96	56889005	90.05	64.02	3.572	3.919	0	0	4	2	NOS1
+subjunc	True	96	56766730	91.74	64.33	3.563	3.475	0	0	4	2	NOS1
+hisat2	True	96	56259784	89.84	63.73	3.616	3.953	0	0	4	2	NOS1
+segemehl	True	96	52947047	78.57	70.31	0.048	0.269	13	11	13	10	none
+gsnap	True	96	43787149	56.67	57.65	0.276	3.609	0	0	5	2	NOS1
+bowtie2	False	96	9439973	15.26	7.13	0.052	0.623	0	0	1	1	NOS1

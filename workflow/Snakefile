@@ -17,6 +17,7 @@ rule all:
         "results/tables/raw-reads-check.tsv",
         "results/tables/fastqc-metrics.tsv",
         "results/tables/quality-summary.tsv",
+        "results/tables/panel-by-aligner.tsv",
         expand("results/counts/{aligner}/{unit}.tsv", aligner=config["aligners"],
                unit=["amplicons", "panel-genes", "off-target-genes"]),
         # needs the clinical table, which is not public: see data/README.md
@@ -223,6 +224,25 @@ rule tidy_genes:
     shell:
         "python3 workflow/scripts/03-alignment/tidy-counts.py {input[0]} {output.counts} "
         "{output.summary} --genes {input.gtf} {input.panel} {output.off_target}"
+
+
+# ---------------------------------------------------------------- 04-aligner-benchmark
+
+rule panel_by_aligner:
+    """What each aligner puts on the panel: read pairs, HBB and LDHA shares, NOS1 and
+    NOS2, amplicons without reads (stage 04, from the counts of stage 03)."""
+    input:
+        expand("results/counts/{aligner}/{table}.tsv", aligner=config["aligners"],
+               table=["amplicons", "panel-genes", "amplicons-summary"]),
+        script="workflow/scripts/04-aligner-benchmark/panel-by-aligner.py",
+    output:
+        "results/tables/panel-by-aligner.tsv",
+    params:
+        aligners=" ".join(config["aligners"]),
+    conda:
+        "../envs/analysis-py.yml"
+    shell:
+        "python3 {input.script} results/counts {output} {params.aligners}"
 
 
 rule multiverse:
