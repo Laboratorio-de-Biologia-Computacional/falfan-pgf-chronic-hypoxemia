@@ -109,7 +109,7 @@ one_aligner <- function(a) {
     s <- s[!is.na(s$bmi) & !is.na(s$age) & !is.na(s$sex), ]
     s$run <- droplevels(factor(s$run)); s$sex <- droplevels(factor(s$sex))
     s$age_z <- z(s$age); s$bmi_z <- z(s$bmi); s$hbb_z <- z(s$hbb)
-    contrast <- x$ajustes[[1]]$contraste
+    contrast <- x$fits[[1]]$contrast
     for (mod in names(MODELS)) {
       f <- MODELS[[mod]]
       if (nlevels(s$run) < 2) f <- update(f, ~ . - run)

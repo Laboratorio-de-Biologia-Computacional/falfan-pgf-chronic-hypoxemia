@@ -2,14 +2,14 @@
 # contrasts.R - the study design and its contrasts, defined once.
 #
 # Sourced by multiverse.R. A contrast is a list with:
-#   col      the rows of the design that enter
-#   ajustes  the declared fallback chain: model forms in order of preference,
-#            each with
-#              forma      the full formula
-#              reducida   NULL for a Wald test; the nested formula for a
-#                         likelihood-ratio test
-#              contraste  c(factor, level, reference) for Wald, NULL for LRT
-#   grupos   the factor whose sides are compared, to count them
+#   col        the rows of the design that enter
+#   fits       the declared fallback chain: model forms in order of preference,
+#              each with
+#                full_formula     the full formula
+#                reduced_formula  NULL for a Wald test; the nested formula for
+#                                 a likelihood-ratio test
+#                contrast         c(factor, level, reference) for Wald, NULL for LRT
+#   group_var  the factor whose sides are compared, to count them
 #
 # The fallback is recorded in the output: a fit that fails silently would leave
 # a hole in the multiverse that reads as "not significant".
@@ -33,9 +33,9 @@ design_contrasts <- function(d, split_pairs, with_demographics = FALSE) {
   paired <- function(sel) {
     sel$person <- droplevels(factor(sel$person))
     sel$time   <- factor(sel$time, levels = c("BEFORE", "AFTER"))
-    list(col = sel, grupos = "time",
-         ajustes = list(list(forma = ~ person + time, reducida = NULL,
-                             contraste = c("time", "AFTER", "BEFORE"))))
+    list(col = sel, group_var = "time",
+         fits = list(list(full_formula = ~ person + time, reduced_formula = NULL,
+                             contrast = c("time", "AFTER", "BEFORE"))))
   }
   pa <- d[d$has_both_times, ]
   s[["paired_AFTER_vs_BEFORE"]]       <- paired(pa)
@@ -55,9 +55,9 @@ design_contrasts <- function(d, split_pairs, with_demographics = FALSE) {
     if (with_demographics) sel$sex <- droplevels(factor(sel$sex))
     forms <- if (with_demographics) list(~ run + sex + age_z + g, ~ run + g, ~ g)
              else list(~ run + g, ~ g)
-    list(col = sel, grupos = "g", usa_demografia = TRUE,
-         ajustes = lapply(forms, function(f)
-           list(forma = f, reducida = NULL, contraste = c("g", alt, ref))))
+    list(col = sel, group_var = "g", uses_demographics = TRUE,
+         fits = lapply(forms, function(f)
+           list(full_formula = f, reduced_formula = NULL, contrast = c("g", alt, ref))))
   }
   case_control <- function(sel) cross(
     sel, function(x) ifelse(x$group == "CONTROL", "CONTROL", "CASE"), "CONTROL", "CASE")
@@ -96,7 +96,7 @@ design_contrasts <- function(d, split_pairs, with_demographics = FALSE) {
   # patient twice would move the p-value.
   both <- function(sel, collapse) {
     x <- case_control(sel)
-    x$colapsar_por <- if (collapse) "person" else NULL
+    x$collapse_by <- if (collapse) "person" else NULL
     x
   }
   for (collapse in c(TRUE, FALSE)) {
@@ -117,10 +117,10 @@ design_contrasts <- function(d, split_pairs, with_demographics = FALSE) {
   if ("sex" %in% names(sp)) sp$sex <- droplevels(factor(sp$sex))
   sp$g <- factor(sp$time, levels = c("BEFORE", "AFTER"))
   s[["AFTER_vs_BEFORE_unpaired"]] <- list(
-    col = sp, grupos = "g", usa_demografia = TRUE,
-    ajustes = lapply(list(~ run + sex + age_z + g, ~ run + g, ~ g),
-                     function(f) list(forma = f, reducida = NULL,
-                                      contraste = c("g", "AFTER", "BEFORE"))))
+    col = sp, group_var = "g", uses_demographics = TRUE,
+    fits = lapply(list(~ run + sex + age_z + g, ~ run + g, ~ g),
+                     function(f) list(full_formula = f, reduced_formula = NULL,
+                                      contrast = c("g", "AFTER", "BEFORE"))))
 
   # ---- G. severity of hypoxemia (clinical table) ------------------------------
   # The grade belongs to the patient and does not change between the two times,
@@ -141,11 +141,11 @@ design_contrasts <- function(d, split_pairs, with_demographics = FALSE) {
     ix$g <- factor(ifelse(ix$group == "CONTROL", "CONTROL", "CASE"), levels = c("CONTROL", "CASE"))
     ix$run <- droplevels(factor(ix$run)); ix$sex <- droplevels(factor(ix$sex))
     s[["interaction_group_x_sex_baseline"]] <- list(
-      col = ix, grupos = "g", cruce = c("g", "sex"),
-      ajustes = list(list(forma = ~ run + sex + g + g:sex,
-                          reducida = ~ run + sex + g, contraste = NULL),
-                     list(forma = ~ sex + g + g:sex,
-                          reducida = ~ sex + g, contraste = NULL)))
+      col = ix, group_var = "g", crossed = c("g", "sex"),
+      fits = list(list(full_formula = ~ run + sex + g + g:sex,
+                          reduced_formula = ~ run + sex + g, contrast = NULL),
+                     list(full_formula = ~ sex + g + g:sex,
+                          reduced_formula = ~ sex + g, contrast = NULL)))
   }
 
   # Time goes in as 0/1, not as a factor: as a factor, R also emits the BEFORE
@@ -157,15 +157,15 @@ design_contrasts <- function(d, split_pairs, with_demographics = FALSE) {
   pa_ix$post   <- as.integer(pa_ix$time == "AFTER")
   pa_ix$dx     <- droplevels(factor(pa_ix$diagnosis))
   s[["interaction_time_x_diagnosis"]] <- list(
-    col = pa_ix, grupos = "post", cruce = c("dx", "person"),
-    ajustes = list(list(forma = ~ person + post + post:dx,
-                        reducida = ~ person + post, contraste = NULL)))
+    col = pa_ix, group_var = "post", crossed = c("dx", "person"),
+    fits = list(list(full_formula = ~ person + post + post:dx,
+                        reduced_formula = ~ person + post, contrast = NULL)))
   if ("sex" %in% names(d)) {
     pa_ix$sex <- droplevels(factor(pa_ix$sex))
     s[["interaction_time_x_sex"]] <- list(
-      col = pa_ix, grupos = "post", cruce = c("sex", "person"),
-      ajustes = list(list(forma = ~ person + post + post:sex,
-                          reducida = ~ person + post, contraste = NULL)))
+      col = pa_ix, group_var = "post", crossed = c("sex", "person"),
+      fits = list(list(full_formula = ~ person + post + post:sex,
+                          reduced_formula = ~ person + post, contrast = NULL)))
   }
   # The three-diagnosis version spreads its two degrees of freedom over COPD and
   # a handful of ILD pairs; the two-sided version leaves ILD out.
@@ -173,9 +173,9 @@ design_contrasts <- function(d, split_pairs, with_demographics = FALSE) {
   pa_oc$person <- droplevels(factor(pa_oc$person))
   pa_oc$dx <- droplevels(factor(pa_oc$dx, levels = c("COPD", "OSA")))
   s[["interaction_time_x_OSA_vs_COPD"]] <- list(
-    col = pa_oc, grupos = "post", cruce = c("dx", "person"),
-    ajustes = list(list(forma = ~ person + post + post:dx,
-                        reducida = ~ person + post, contraste = NULL)))
+    col = pa_oc, group_var = "post", crossed = c("dx", "person"),
+    fits = list(list(full_formula = ~ person + post + post:dx,
+                        reduced_formula = ~ person + post, contrast = NULL)))
 
   # ---- F. omnibus: the whole factor at once -----------------------------------
   om4 <- d[d$group == "CONTROL" | d$time == "BEFORE", ]
@@ -183,32 +183,32 @@ design_contrasts <- function(d, split_pairs, with_demographics = FALSE) {
                                  levels = c("CONTROL", sort(setdiff(unique(om4$group), "CONTROL")))))
   om4$run <- droplevels(factor(om4$run))
   s[["omnibus_four_groups"]] <- list(
-    col = om4, grupos = "group",
-    ajustes = list(list(forma = ~ run + group, reducida = ~ run, contraste = NULL),
-                   list(forma = ~ group, reducida = ~ 1, contraste = NULL)))
+    col = om4, group_var = "group",
+    fits = list(list(full_formula = ~ run + group, reduced_formula = ~ run, contrast = NULL),
+                   list(full_formula = ~ group, reduced_formula = ~ 1, contrast = NULL)))
   om3 <- d[d$group != "CONTROL" & d$time == "BEFORE" & d$diagnosis %in% c("OSA", "COPD", "ILD"), ]
   om3$diagnosis <- droplevels(factor(om3$diagnosis))
   om3$run <- droplevels(factor(om3$run))
   s[["omnibus_three_diagnoses"]] <- list(
-    col = om3, grupos = "diagnosis",
-    ajustes = list(list(forma = ~ run + diagnosis, reducida = ~ run, contraste = NULL),
-                   list(forma = ~ diagnosis, reducida = ~ 1, contraste = NULL)))
+    col = om3, group_var = "diagnosis",
+    fits = list(list(full_formula = ~ run + diagnosis, reduced_formula = ~ run, contrast = NULL),
+                   list(full_formula = ~ diagnosis, reduced_formula = ~ 1, contrast = NULL)))
 
   for (lab in names(s)) {
     # in a collapsed contrast the smaller side is counted in patients
-    base <- if (is.null(s[[lab]]$colapsar_por)) s[[lab]]$col
-            else s[[lab]]$col[!duplicated(s[[lab]]$col[[s[[lab]]$colapsar_por]]), ]
-    k <- smaller_group_size(base, s[[lab]]$grupos)
+    base <- if (is.null(s[[lab]]$collapse_by)) s[[lab]]$col
+            else s[[lab]]$col[!duplicated(s[[lab]]$col[[s[[lab]]$collapse_by]]), ]
+    k <- smaller_group_size(base, s[[lab]]$group_var)
     if (k < 1) stop(sprintf("contrast %s has fewer than two sides", lab), call. = FALSE)
-    s[[lab]]$n_grupo_menor <- k
+    s[[lab]]$n_smaller_group <- k
     # only cross() looks at with_demographics; running the other contrasts in
     # both branches would fill the denominator with identical copies
-    if (is.null(s[[lab]]$usa_demografia)) s[[lab]]$usa_demografia <- FALSE
-    s[[lab]]$unidad_de_observacion <- if (!is.null(s[[lab]]$colapsar_por)) "patient" else "sample"
+    if (is.null(s[[lab]]$uses_demographics)) s[[lab]]$uses_demographics <- FALSE
+    s[[lab]]$unit_of_observation <- if (!is.null(s[[lab]]$collapse_by)) "patient" else "sample"
     s[[lab]]$n_pacientes <- length(unique(s[[lab]]$col$person))
     # an interaction rests on the smallest cell of the cross, not on its sides
-    s[[lab]]$n_celda_menor <- if (is.null(s[[lab]]$cruce)) k else {
-      cr <- s[[lab]]$cruce
+    s[[lab]]$n_smallest_cell <- if (is.null(s[[lab]]$crossed)) k else {
+      cr <- s[[lab]]$crossed
       if (identical(cr[2], "person")) {
         u <- base[!duplicated(base$person), ]
         min(table(droplevels(factor(u[[cr[1]]]))))

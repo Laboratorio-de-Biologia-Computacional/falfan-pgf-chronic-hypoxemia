@@ -172,35 +172,35 @@ cat(sprintf("universes (on %s, %s): %d genes with any read, %d with >= %d pairs 
 fit <- function(m, col, forms, norm_genes) {
   for (k in seq_along(forms)) {
     a <- forms[[k]]
-    mm <- tryCatch(model.matrix(a$forma, col), error = function(e) NULL)
+    mm <- tryCatch(model.matrix(a$full_formula, col), error = function(e) NULL)
     if (is.null(mm) || qr(mm)$rank != ncol(mm)) next
     # a likelihood-ratio test needs a nested reduced model with rank and at
     # least one degree of freedom
-    if (!is.null(a$reducida)) {
-      mr <- tryCatch(model.matrix(a$reducida, col), error = function(e) NULL)
+    if (!is.null(a$reduced_formula)) {
+      mr <- tryCatch(model.matrix(a$reduced_formula, col), error = function(e) NULL)
       if (is.null(mr) || qr(mr)$rank != ncol(mr) || ncol(mm) - ncol(mr) < 1) next
     }
-    dds <- DESeqDataSetFromMatrix(round(as.matrix(m)), colData = col, design = a$forma)
+    dds <- DESeqDataSetFromMatrix(round(as.matrix(m)), colData = col, design = a$full_formula)
     idx <- which(rownames(dds) %in% norm_genes)
     if (length(idx) < 3) return(NULL)
     dds <- estimateSizeFactors(dds, controlGenes = idx)
     dds <- tryCatch(
-      if (is.null(a$reducida)) DESeq(dds, quiet = TRUE, fitType = "local")
-      else DESeq(dds, test = "LRT", reduced = a$reducida, quiet = TRUE, fitType = "local"),
+      if (is.null(a$reduced_formula)) DESeq(dds, quiet = TRUE, fitType = "local")
+      else DESeq(dds, test = "LRT", reduced = a$reduced_formula, quiet = TRUE, fitType = "local"),
       error = function(e) NULL)
     if (is.null(dds)) next
-    r <- as.data.frame(if (is.null(a$contraste)) results(dds) else results(dds, contrast = a$contraste))
+    r <- as.data.frame(if (is.null(a$contrast)) results(dds) else results(dds, contrast = a$contrast))
     # in a likelihood-ratio test the log2 fold change is that of the last
     # coefficient, not of the question: it is removed rather than misread
-    if (!is.null(a$reducida)) {
+    if (!is.null(a$reduced_formula)) {
       r$log2FoldChange <- NA_real_; r$lfcSE <- NA_real_
-      r$test_df <- ncol(mm) - ncol(model.matrix(a$reducida, col))
+      r$test_df <- ncol(mm) - ncol(model.matrix(a$reduced_formula, col))
     } else {
       r$test_df <- NA_integer_
     }
-    r$test <- if (is.null(a$reducida)) "Wald" else "likelihood ratio"
+    r$test <- if (is.null(a$reduced_formula)) "Wald" else "likelihood ratio"
     r$gene <- rownames(r)
-    r$model_used <- paste(deparse(a$forma), collapse = "")
+    r$model_used <- paste(deparse(a$full_formula), collapse = "")
     r$fallback <- k - 1L
     return(r)
   }
@@ -228,25 +228,25 @@ one_block <- function(i) {
           cs <- design_contrasts(DES[[nc]]$d, DES[[nc]]$split_pairs, with_demographics = demog)
           for (lab in names(cs)) {
             s <- cs[[lab]]
-            if (demog && !s$usa_demografia) next
+            if (demog && !s$uses_demographics) next
             mm <- M_c[[nc]][genes, s$col$library, drop = FALSE]
             cl <- s$col
             # one patient, one column: the counts of the two times are summed
-            if (!is.null(s$colapsar_por)) {
-              k <- cl[[s$colapsar_por]]
+            if (!is.null(s$collapse_by)) {
+              k <- cl[[s$collapse_by]]
               mm <- t(rowsum(t(mm), k))
               cl <- cl[!duplicated(k), ]
-              cl <- cl[match(colnames(mm), cl[[s$colapsar_por]]), ]
+              cl <- cl[match(colnames(mm), cl[[s$collapse_by]]), ]
               stopifnot(nrow(cl) == ncol(mm))
             }
-            r <- fit(mm, cl, s$ajustes, norms[[nn]])
+            r <- fit(mm, cl, s$fits, norms[[nn]])
             if (is.null(r)) next
             r$contrast <- lab; r$aligner <- a; r$unit <- u; r$universe <- nu
             r$normalization <- nn; r$demographics <- demog; r$sample_convention <- nc
             r$n_samples <- nrow(cl); r$n_genes_universe <- length(genes)
-            r$unit_of_observation <- s$unidad_de_observacion
+            r$unit_of_observation <- s$unit_of_observation
             r$n_patients <- s$n_pacientes
-            r$n_smaller_group <- s$n_grupo_menor; r$n_smallest_cell <- s$n_celda_menor
+            r$n_smaller_group <- s$n_smaller_group; r$n_smallest_cell <- s$n_smallest_cell
             out[[length(out) + 1]] <- r
           }
         }

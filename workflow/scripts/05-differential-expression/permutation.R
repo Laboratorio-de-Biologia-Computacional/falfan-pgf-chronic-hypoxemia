@@ -82,31 +82,31 @@ if (SUMMARY_ONLY) {
 
   first_form <- function(col, forms) {
     for (a in forms) {
-      mm <- tryCatch(model.matrix(a$forma, col), error = function(e) NULL)
+      mm <- tryCatch(model.matrix(a$full_formula, col), error = function(e) NULL)
       if (!is.null(mm) && qr(mm)$rank == ncol(mm) && nrow(col) - ncol(mm) >= 1) return(a)
     }
     NULL
   }
   fit <- function(m, col, forms, norm_genes) {
     a <- first_form(col, forms); if (is.null(a)) return(NULL)
-    dds <- DESeqDataSetFromMatrix(round(m), colData = col, design = a$forma)
+    dds <- DESeqDataSetFromMatrix(round(m), colData = col, design = a$full_formula)
     dds <- estimateSizeFactors(dds, controlGenes = which(rownames(dds) %in% norm_genes))
     dds <- tryCatch(DESeq(dds, quiet = TRUE, fitType = "local"), error = function(e) NULL)
     if (is.null(dds)) return(NULL)
-    r <- as.data.frame(results(dds, contrast = a$contraste))
+    r <- as.data.frame(results(dds, contrast = a$contrast))
     data.frame(gene = rownames(r), log2FoldChange = r$log2FoldChange, stat = r$stat,
                pvalue = r$pvalue, padj = p.adjust(r$pvalue, "BH"))
   }
   # labels permuted within the structure of the design
   permute <- function(x) {
     col <- x$col
-    if (x$grupos == "time") {                      # paired: exchange within patient
+    if (x$group_var == "time") {                      # paired: exchange within patient
       flip <- setNames(runif(length(unique(col$person))) < 0.5, unique(as.character(col$person)))
       f <- flip[as.character(col$person)]
       t0 <- as.character(col$time)
       col$time <- factor(ifelse(f, ifelse(t0 == "AFTER", "BEFORE", "AFTER"), t0),
                          levels = c("BEFORE", "AFTER"))
-    } else if (!is.null(x$colapsar_por)) {         # between patients
+    } else if (!is.null(x$collapse_by)) {         # between patients
       p <- unique(as.character(col$person))
       lab <- as.character(col$g)[match(p, col$person)]
       lab <- setNames(sample(lab), p)
@@ -122,11 +122,11 @@ if (SUMMARY_ONLY) {
     col$run <- droplevels(factor(col$run))
     if (!is.null(col$person)) col$person <- droplevels(factor(col$person))
     mm <- m[, col$library, drop = FALSE]
-    if (!is.null(x$colapsar_por)) {
-      k <- as.character(col[[x$colapsar_por]])
+    if (!is.null(x$collapse_by)) {
+      k <- as.character(col[[x$collapse_by]])
       mm <- t(rowsum(t(mm), k))
       col <- col[!duplicated(k), ]
-      col <- col[match(colnames(mm), as.character(col[[x$colapsar_por]])), ]
+      col <- col[match(colnames(mm), as.character(col[[x$collapse_by]])), ]
       rownames(col) <- NULL
     }
     list(m = mm, col = col)
@@ -139,7 +139,7 @@ if (SUMMARY_ONLY) {
       col <- if (i == 0) x$col else permute(x)
       for (a in names(CNT)) {
         p <- prep(CNT[[a]], col, x)
-        r <- fit(p$m, p$col, x$ajustes, setdiff(rownames(CNT[[a]]), "HBB"))
+        r <- fit(p$m, p$col, x$fits, setdiff(rownames(CNT[[a]]), "HBB"))
         if (is.null(r)) next
         r$contrast <- lab; r$aligner <- a; r$permutation <- i
         out[[length(out) + 1]] <- r

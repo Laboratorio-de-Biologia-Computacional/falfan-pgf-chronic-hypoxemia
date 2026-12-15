@@ -92,14 +92,14 @@ if (SUMMARY_ONLY) {
 
   fit <- function(m, col, forms, norm_genes) {
     for (a in forms) {
-      mm <- tryCatch(model.matrix(a$forma, col), error = function(e) NULL)
+      mm <- tryCatch(model.matrix(a$full_formula, col), error = function(e) NULL)
       if (is.null(mm) || qr(mm)$rank != ncol(mm) || nrow(col) - ncol(mm) < 1) next
-      dds <- DESeqDataSetFromMatrix(round(m), colData = col, design = a$forma)
+      dds <- DESeqDataSetFromMatrix(round(m), colData = col, design = a$full_formula)
       idx <- which(rownames(dds) %in% norm_genes); if (length(idx) < 3) return(NULL)
       dds <- estimateSizeFactors(dds, controlGenes = idx)
       dds <- tryCatch(DESeq(dds, quiet = TRUE, fitType = "local"), error = function(e) NULL)
       if (is.null(dds)) next
-      r <- as.data.frame(results(dds, contrast = a$contraste))
+      r <- as.data.frame(results(dds, contrast = a$contrast))
       r$gene <- rownames(r); return(r)
     }
     NULL
@@ -120,18 +120,18 @@ if (SUMMARY_ONLY) {
         if (!is.null(col$g)) col$g <- droplevels(factor(col$g))
         if (!is.null(col$time)) col$time <- factor(col$time, levels = c("BEFORE", "AFTER"))
         # if removing someone leaves one side empty the contrast no longer exists
-        if (length(unique(col[[x$grupos]])) < 2) next
+        if (length(unique(col[[x$group_var]])) < 2) next
         mm <- m[, col$library, drop = FALSE]
         # one patient, one column, when the contrast asks for it
-        if (!is.null(x$colapsar_por)) {
-          k <- col[[x$colapsar_por]]
+        if (!is.null(x$collapse_by)) {
+          k <- col[[x$collapse_by]]
           mm <- t(rowsum(t(mm), as.character(k)))
           col <- col[!duplicated(k), ]
-          col <- col[match(colnames(mm), as.character(col[[x$colapsar_por]])), ]
+          col <- col[match(colnames(mm), as.character(col[[x$collapse_by]])), ]
           rownames(col) <- NULL
           stopifnot(nrow(col) == ncol(mm))
         }
-        r <- fit(mm, col, x$ajustes, norm_genes)
+        r <- fit(mm, col, x$fits, norm_genes)
         if (is.null(r)) next
         r$contrast <- lab; r$aligner <- a; r$patient_removed <- who; r$n_samples <- nrow(col)
         out[[length(out) + 1]] <- r
