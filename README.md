@@ -2,6 +2,8 @@
 
 Code and workflow to reproduce the analysis of the article *Differential transcriptomic profile in response to hypoxia among chronic lung diseases with supplemental oxygen* (Cells, manuscript cells-4668415, under review).
 
+Project website, in Spanish and English: <https://padilla-hipoxia.labbic.com.mx>.
+
 [English](#english) · [Español](#español)
 
 ---
@@ -11,6 +13,10 @@ Code and workflow to reproduce the analysis of the article *Differential transcr
 ### What this is
 
 A targeted RNA panel (AmpliSeq for Illumina, hypoxia-related and reference genes) sequenced on an Illumina MiSeq, in whole blood from patients with chronic hypoxemia due to obstructive sleep apnea (OSA), chronic obstructive pulmonary disease (COPD) or interstitial lung disease (ILD), sampled before and one month after supplemental oxygen, and from healthy controls. Reads are aligned with several aligners, and the differential analysis is reported across a multiverse of analysis configurations.
+
+### Project website
+
+<https://padilla-hipoxia.labbic.com.mx> presents the study for a wider audience: samples and design, read quality, the panel, alignment and quantification, the products outside the panel, the differential expression, the limitations, and a browser of read coverage on the panel for every library, under the public identifiers of this repository. It is built from the authors' working repository; the numbers of the article are reproduced here.
 
 ### Workflow
 
@@ -107,6 +113,10 @@ Code: MIT (`LICENSE`). Data and metadata produced here: CC0-1.0 (`LICENSE-data`)
 ### Qué es
 
 Un panel dirigido de RNA (AmpliSeq for Illumina, con genes relacionados con la hipoxia y genes de referencia) secuenciado en un Illumina MiSeq, en sangre de pacientes con hipoxemia crónica por apnea obstructiva del sueño (AOS), enfermedad pulmonar obstructiva crónica (EPOC) o enfermedad pulmonar intersticial (EPI), con toma antes y un mes después del oxígeno suplementario, y de controles sanos. Las lecturas se alinean con varios alineadores, y el análisis diferencial se informa a lo largo de un multiverso de configuraciones de análisis.
+
+### Página del proyecto
+
+<https://padilla-hipoxia.labbic.com.mx> presenta el estudio para un público amplio: las muestras y el diseño, la calidad de las lecturas, el panel, el alineamiento y la cuantificación, los productos fuera del panel, la expresión diferencial, las limitaciones y un visor de la cobertura de lecturas sobre el panel en cada biblioteca, con los identificadores públicos de este repositorio. Se construye desde el repositorio de trabajo de los autores; las cifras del artículo se reproducen aquí.
 
 ### Flujo y etapas
 

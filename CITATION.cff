@@ -68,6 +68,7 @@ identifiers:
 - type: url
   value: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE351338
   description: Raw reads in the Gene Expression Omnibus (GSE351338)
+url: https://padilla-hipoxia.labbic.com.mx
 repository-code: https://github.com/Laboratorio-de-Biologia-Computacional/falfan-pgf-chronic-hypoxemia
 license: MIT
 license-url: https://github.com/Laboratorio-de-Biologia-Computacional/falfan-pgf-chronic-hypoxemia/blob/main/LICENSE
