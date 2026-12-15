@@ -2,6 +2,10 @@
 
 Reverse chronological order.
 
+## 2026-12-14 — stage 04-aligner-benchmark: recovery against a direct count
+
+- `direct_count` counts each amplicon in the FASTQ files by the first 15 bases of the reads, without aligning; it equals the authors' count to within 11 reads over 60.9 million. `recovery_by_aligner`: mean recovery 0.88 to 1.27 for the eight aligners of the article, as stated; GSNAP 0.72 and bowtie2 0.14 to 0.16, reported to the authors. Both rules ran with Snakemake on the authors' server and give the same files.
+
 ## 2026-12-14 — stage 04-aligner-benchmark: the panel by aligner
 
 - `panel_by_aligner` summarizes the counts of stage 03 by aligner. NOS1 and NOS2 equal the Results for the nine aligners of the analysis; the LDHA range of the Results (0.02% to 4.1%) is not reproduced (0.05% to 3.6% in the amplicon unit) and is reported to the authors. Recovery against the reads, products outside the panel and pseudogene identity are pending.

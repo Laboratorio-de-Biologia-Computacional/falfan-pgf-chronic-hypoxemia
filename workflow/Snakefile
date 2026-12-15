@@ -18,6 +18,7 @@ rule all:
         "results/tables/fastqc-metrics.tsv",
         "results/tables/quality-summary.tsv",
         "results/tables/panel-by-aligner.tsv",
+        "results/tables/recovery-by-aligner.tsv",
         expand("results/counts/{aligner}/{unit}.tsv", aligner=config["aligners"],
                unit=["amplicons", "panel-genes", "off-target-genes"]),
         # needs the clinical table, which is not public: see data/README.md
@@ -243,6 +244,58 @@ rule panel_by_aligner:
         "../envs/analysis-py.yml"
     shell:
         "python3 {input.script} results/counts {output} {params.aligners}"
+
+
+rule index_genome:
+    input:
+        config["genome"],
+    output:
+        config["genome"] + ".fai",
+    conda:
+        "../envs/alignment.yml"
+    shell:
+        "samtools faidx {input}"
+
+
+rule direct_count:
+    """Reads of each amplicon counted directly in the FASTQ files by their first 15
+    bases, without aligning them: the reference count for the recovery of each aligner."""
+    input:
+        genome=config["genome"],
+        fai=config["genome"] + ".fai",
+        bed="config/panel/panel-GRCh38-amplicons.bed",
+        saf="config/panel/panel-GRCh38-amplicons.saf",
+        reads=expand("{raw_dir}/{library}_{mate}.fastq.gz", raw_dir=config["raw_dir"],
+                     library=LIBRARIES, mate=["R1", "R2"]),
+        script="workflow/scripts/04-aligner-benchmark/direct-count.py",
+    output:
+        counts="results/tables/direct-amplicon-counts.tsv",
+        summary="results/tables/direct-count-summary.tsv",
+    params:
+        r1=expand("{raw_dir}/{library}_R1.fastq.gz", raw_dir=config["raw_dir"], library=LIBRARIES),
+    threads: 24
+    conda:
+        "../envs/analysis-py.yml"
+    shell:
+        "python3 {input.script} {input.genome} {input.bed} {input.saf} {output.counts} "
+        "{output.summary} {threads} {params.r1}"
+
+
+rule recovery_by_aligner:
+    """Read pairs each aligner assigns to the panel divided by the direct count, per
+    library, summarized by aligner."""
+    input:
+        direct="results/tables/direct-amplicon-counts.tsv",
+        counts=expand("results/counts/{aligner}/amplicons.tsv", aligner=config["aligners"]),
+        script="workflow/scripts/04-aligner-benchmark/recovery-by-aligner.py",
+    output:
+        "results/tables/recovery-by-aligner.tsv",
+    params:
+        aligners=" ".join(config["aligners"]),
+    conda:
+        "../envs/analysis-py.yml"
+    shell:
+        "python3 {input.script} {input.direct} results/counts {output} {params.aligners}"
 
 
 rule multiverse:
