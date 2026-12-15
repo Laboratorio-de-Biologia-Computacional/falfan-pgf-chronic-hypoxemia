@@ -3,8 +3,9 @@
 
 Git runs it before every push. It refuses destinations other than this repository
 and runs the privacy check (.github/scripts/check_public_content.py) on every commit
-being sent. GitHub Actions runs the same check after each push, and repository rules
-on GitHub refuse private file types and paths on the server side.
+being sent. GitHub Actions runs the same check after each push, but by then the files
+have arrived: GitHub allows no push rules on public repositories, so this guard
+is what stops a private file.
 
 Enable it once per clone:  git config core.hooksPath .githooks
 """

@@ -90,11 +90,13 @@ STAR 2.7.11b, Trim Galore 0.6.11, FastQC 0.12.1, MultiQC 1.33, samtools 1.23.1, 
 
 ### Privacy protection
 
-Nothing that identifies a participant or describes a participant clinically can enter this repository. Three layers apply the rules, so one failing does not expose anything:
+Nothing that identifies a participant or describes a participant clinically can enter this repository. The rules are applied before and after every push:
 
-1. **Local pre-push guard.** Enable it once per clone: `git config core.hooksPath .githooks`. It refuses other destinations and runs `.github/scripts/check_public_content.py` on every commit being pushed.
-2. **GitHub Actions** (`.github/workflows/privacy-check.yml`) runs the same check on every push and pull request, over the whole history.
-3. **Repository rules on GitHub** refuse, on the server, pushes with restricted paths (`metadata/`, `docs/`, `data/clinical/`, …), restricted file types (spreadsheets, Stata files, reads, alignments, archives) or files larger than 2 MB, and forbid deleting `main` or rewriting its history.
+1. **`.gitignore`** keeps the raw reads, alignments, clinical table and large intermediate results out of git.
+2. **Local pre-push guard.** Enable it once per clone: `git config core.hooksPath .githooks`. It refuses other destinations and runs `.github/scripts/check_public_content.py` on every commit being pushed.
+3. **GitHub Actions** (`.github/workflows/privacy-check.yml`) runs the same check on every push and pull request, over the whole history. It runs after the push has arrived, so it reports a problem but cannot stop it; the guard in step 2 is what stops it.
+
+GitHub does not allow push rules on public repositories, so the server does not refuse files by itself. A repository rule forbids deleting `main` or rewriting its history.
 
 The check accepts only the paths and file types listed in its allowlist; refuses tables with clinical or personal columns (age, sex, body mass index, blood gases, spirometry, names, record numbers, dates of birth); refuses study keys, e-mail addresses and local paths; and requires `config/samples.tsv` to keep its documented columns. A new kind of file needs the allowlist to be extended first, on purpose.
 
@@ -139,7 +141,7 @@ Las etapas 05 y 07 necesitan además la tabla clínica, que no es pública (ver 
 
 ### Protección de la privacidad
 
-Nada que identifique a un participante o lo describa clínicamente puede entrar a este repositorio. Las reglas se aplican en tres capas, para que la falla de una no exponga nada: el candado local antes de cada push (se activa una vez por copia con `git config core.hooksPath .githooks`), la revisión de GitHub Actions en cada push y las reglas del repositorio en GitHub, que rechazan en el servidor rutas, tipos de archivo y tamaños no permitidos. La revisión solo acepta las rutas y los tipos de archivo de su lista de permitidos; un tipo de archivo nuevo exige ampliar esa lista a propósito.
+Nada que identifique a un participante o lo describa clínicamente puede entrar a este repositorio. Las reglas se aplican antes y después de cada push: el `.gitignore` deja fuera de git las lecturas crudas, los alineamientos, la tabla clínica y los resultados intermedios pesados; el candado local revisa cada commit antes de enviarlo (se activa una vez por copia con `git config core.hooksPath .githooks`); y GitHub Actions repite la revisión después de cada push, cuando el archivo ya llegó, así que avisa pero no lo detiene. GitHub no permite reglas de push en repositorios públicos, de modo que el servidor no rechaza archivos por sí mismo; una regla del repositorio impide borrar `main` o reescribir su historia. La revisión solo acepta las rutas y los tipos de archivo de su lista de permitidos; un tipo de archivo nuevo exige ampliar esa lista a propósito.
 
 ### Cita y licencia
 
