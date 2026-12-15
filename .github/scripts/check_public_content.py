@@ -43,7 +43,7 @@ ALLOWLIST = re.compile(r"""^(
 )$""", re.X)
 
 IDENTIFIERS = re.compile(
-    r"(?<![A-Za-z])(HY?I?P|HLA)[-_ ]?\d{1,3}(?!\d)"   # study keys: HYP08, HIP-12, HLA_101
+    r"(?<![A-Za-z])(HY?I?P|HLA)[-_ ]?\d{1,3}(?!\d)"   # study keys: HYP, HIP or HLA followed by digits
     r"|(?<![A-Za-z])(HYP|HLA_ID)(?![A-Za-z])"
     r"|/Users/|/home/|/vol/vol1|/opt/conda|[A-Z]:\\Users"
     r"|yibm|labbic-linux"
