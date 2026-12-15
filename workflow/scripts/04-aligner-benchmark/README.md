@@ -2,7 +2,7 @@
 
 Compares the aligners: what each one puts on the panel, recovery against the reads, and products outside the panel.
 
-**Status: the panel by aligner, the recovery against a direct count of the reads and the copies of each amplicon in the genome are verified; the products outside the panel are pending.**
+**Status: verified. All the scripts of this stage ran with Snakemake on the authors' server.**
 
 | Script | Rule | Output |
 |---|---|---|
@@ -10,6 +10,7 @@ Compares the aligners: what each one puts on the panel, recovery against the rea
 | `direct-count.py` | `direct_count` (and `index_genome`) | `results/tables/direct-amplicon-counts.tsv`, `direct-count-summary.tsv` |
 | `recovery-by-aligner.py` | `recovery_by_aligner` | `results/tables/recovery-by-aligner.tsv` |
 | `amplicon-copies.py` | `amplicon_fasta`, `amplicon_alignments`, `amplicon_copies` | `results/tables/amplicon-copies.tsv` |
+| `off-panel-stacks.py` | `off_panel_stacks` | `results/tables/off-panel-stacks.tsv` |
 
 ## The panel by aligner
 
@@ -52,3 +53,22 @@ Three amplicons have a copy elsewhere: EGLN1 (EGLN1P1, 90.4%), COPS5 (COPS5P1, 8
 
 - LDHAP7 matches the LDHA amplicon at 96.3% identity and all five copies at 92.6% or more, as stated in the Results.
 - The eight copies are at the same positions and with the same identities as in the authors' table.
+
+## Products outside the panel
+
+`off-panel-stacks.py` looks, in the HISAT2 alignments, for the signature of an amplicon outside the panel: many reads that start at the same base. It counts the primary alignments of every library by their start, leaving out the panel amplicons and 500 bases around them, groups starts less than 500 bases apart into stacks, and keeps those with 100 reads or more. For each stack it gives the reads, the libraries and the assay controls with reads, the share of reads at the most frequent start, the median MAPQ, the reads chimeric with HBB, the genes there and the panel primer that best pairs within 200 bases of that start, scored by the bases that match from its 3' end.
+
+The table holds four kinds of stacks, which its columns tell apart:
+
+- copies of panel amplicons (the LDHA pseudogenes, HBD, EGLN1P1): a panel primer pairs over all 15 bases;
+- ribosomal and mitochondrial RNA (chromosome 21 short arm, unplaced contigs, MT): low MAPQ or few reads at one start;
+- the 3' end of HBB beyond its amplicon;
+- products with a fixed start, MAPQ 60 and no copy of an amplicon: RAP1GAP2, TENT5C, CASZ1, SLC24A4, and four more that the article does not describe (see below).
+
+### Checked against the article
+
+- RAP1GAP2: 20,971 reads in the 96 libraries, 98.2% at one start, MAPQ 60; no panel primer pairs 10 bases or more from its 3' end. The article gives 20,972 reads.
+- TENT5C: 701 reads in 77 libraries, from the HMOX1 forward primer, whose last 13 of 15 bases pair 7 bases upstream of the start; none in the assay controls. The article gives 703 reads, and 85 chimeric with HBB where this script finds 68 (mate on the HBB amplicon or a soft-clipped piece of it).
+- CASZ1: 130 reads in 41 libraries, HMOX1 forward primer (13 of 15), present in the four assay controls.
+- SLC24A4: 113 reads in 35 libraries, EPO forward primer (13 of 15), 63 bases from the start.
+- Four other stacks have the same signature and a primer that pairs 10 to 14 bases from its 3' end: near ZNF254 on chromosome 19 (1,606 reads in 91 libraries, EPAS1 reverse primer), LINC01456 on chromosome X (970 in 50, HMOX1 forward), RPL18A (478 in 66, COPS5 forward) and LRRC14 (122 in 41, EPO forward). The article describes four products; these are reported to the authors.

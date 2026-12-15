@@ -20,6 +20,7 @@ rule all:
         "results/tables/panel-by-aligner.tsv",
         "results/tables/recovery-by-aligner.tsv",
         "results/tables/amplicon-copies.tsv",
+        "results/tables/off-panel-stacks.tsv",
         expand("results/counts/{aligner}/{unit}.tsv", aligner=config["aligners"],
                unit=["amplicons", "panel-genes", "off-target-genes"]),
         # needs the clinical table, which is not public: see data/README.md
@@ -340,6 +341,30 @@ rule amplicon_copies:
         "../envs/analysis-py.yml"
     shell:
         "python3 {input.script} table {input.sam} {input.gtf} {output}"
+
+
+rule off_panel_stacks:
+    """Stacks of reads that start at the same base outside the panel, in the HISAT2
+    alignments, with the panel primer that may have made each one."""
+    input:
+        bams=expand("results/alignments/hisat2/{library}.bam", library=LIBRARIES),
+        samples="config/samples.tsv",
+        bed="config/panel/panel-GRCh38-amplicons.bed",
+        fasta="results/panel/amplicons.fa",
+        genome=config["genome"],
+        fai=config["genome"] + ".fai",
+        gtf=config["annotation"],
+        script="workflow/scripts/04-aligner-benchmark/off-panel-stacks.py",
+    output:
+        "results/tables/off-panel-stacks.tsv",
+    params:
+        min_reads=100,
+    threads: 24
+    conda:
+        "../envs/analysis-py.yml"
+    shell:
+        "python3 {input.script} results/alignments/hisat2 {input.samples} {input.bed} {input.fasta} "
+        "{input.genome} {input.gtf} {params.min_reads} {threads} {output}"
 
 
 rule multiverse:

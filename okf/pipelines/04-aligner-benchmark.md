@@ -2,8 +2,8 @@
 type: Pipeline
 title: "Stage 04-aligner-benchmark: what each aligner puts on the panel and how much it recovers"
 license: CC-BY-4.0
-schema:input: "results/counts/<aligner>/amplicons.tsv, panel-genes.tsv and amplicons-summary.tsv (stage 03); the FASTQ files in data/raw/; the GRCh38 genome and the Ensembl 115 annotation; config/panel/"
-schema:output: "results/tables/panel-by-aligner.tsv; direct-amplicon-counts.tsv; direct-count-summary.tsv; recovery-by-aligner.tsv; amplicon-copies.tsv"
+schema:input: "results/counts/<aligner>/amplicons.tsv, panel-genes.tsv and amplicons-summary.tsv (stage 03); the HISAT2 alignments; the FASTQ files in data/raw/; the GRCh38 genome and the Ensembl 115 annotation; config/panel/"
+schema:output: "results/tables/panel-by-aligner.tsv; direct-amplicon-counts.tsv; direct-count-summary.tsv; recovery-by-aligner.tsv; amplicon-copies.tsv; off-panel-stacks.tsv"
 ---
 
 # Stage 04-aligner-benchmark: what each aligner puts on the panel and how much it recovers
@@ -16,4 +16,4 @@ Rule `direct_count` (`direct-count.py`) counts the reads of each amplicon direct
 
 Rules `amplicon_fasta`, `amplicon_alignments` and `amplicon_copies` (`amplicon-copies.py`, minimap2 in splice mode) list every place of the genome that matches each amplicon. LDHA has five processed pseudogenes, LDHAP7 at 96.3% identity and all at 92.6% or more, as stated in the article.
 
-Pending in this stage: the products outside the panel and their primers.
+Rule `off_panel_stacks` (`off-panel-stacks.py`) finds stacks of reads that start at the same base outside the panel and the primer that may have made each. RAP1GAP2, TENT5C, CASZ1 and SLC24A4 are reproduced with their primers; the read counts differ by one or two, and the chimeras of TENT5C with HBB are 68 where the article says 85. Four more stacks with the same signature (near ZNF254, LINC01456, RPL18A and LRRC14) are not in the article and are reported to the authors.

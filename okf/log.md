@@ -2,6 +2,10 @@
 
 Reverse chronological order.
 
+## 2026-12-14 — stage 04-aligner-benchmark: products outside the panel
+
+- `off_panel_stacks` scans the HISAT2 alignments for stacks of reads with a fixed start outside the panel. The four products of the article are found with the same primers (TENT5C and CASZ1 from the HMOX1 forward primer, SLC24A4 from the EPO forward primer, none for RAP1GAP2). Differences reported to the authors: 20,971 and 701 reads instead of 20,972 and 703; 68 TENT5C reads chimeric with HBB instead of 85; four more stacks with the same signature that the article does not describe. Stage 04 is complete.
+
 ## 2026-12-14 — stage 04-aligner-benchmark: copies of each amplicon
 
 - `amplicon_copies` aligns each amplicon to the genome with minimap2 in splice mode. The eight copies (five LDHA pseudogenes, EGLN1P1, COPS5P1 and HBD) are at the authors' positions with the same identities; LDHAP7 96.3% and all LDHA copies at 92.6% or more, as in the Results.

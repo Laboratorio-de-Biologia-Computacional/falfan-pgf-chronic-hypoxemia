@@ -12,3 +12,4 @@ dependencies:
   - requests=2.32
   - graphviz
   - python-graphviz
+  - samtools=1.23.1
