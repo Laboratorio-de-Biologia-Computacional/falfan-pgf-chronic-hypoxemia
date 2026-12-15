@@ -1,6 +1,6 @@
 # 05-differential-expression
 
-Differential expression with DESeq2 across the multiverse of configurations, influence of each patient, sensitivity models and PCA.
+Differential expression with DESeq2 across the multiverse of configurations, influence of each patient, sensitivity models, PCA, permutation p-values and the corrections over all the tests of the study.
 
 **Status: verified.**
 
@@ -12,6 +12,8 @@ Differential expression with DESeq2 across the multiverse of configurations, inf
 | `sensitivity.R` | `sensitivity` | `results/tables/sensitivity-summary.tsv`; every fit in `results/differential/sensitivity-by-model.csv.gz` (not versioned) |
 | `pca.R` | `pca` | `results/tables/pca-components.tsv`, `pca-variance.tsv` |
 | `pca-associations.py` | `pca_associations` | `results/tables/pca-associations.tsv`, `pca-agreement.tsv` |
+| `permutation.R` | `permutation` | `results/tables/permutation-summary.tsv`; every permutation in `results/differential/permutation-by-aligner.csv.gz` (not versioned) |
+| `multiple-testing.py` | `multiple_testing` | `results/tables/multiple-testing.tsv` |
 
 ## The multiverse
 
@@ -53,6 +55,14 @@ The patient keys are the public ones of `config/samples.tsv`. This step does not
 
 A PCA needs one system of coordinates, but what comes out of it (which variables structure the libraries) is checked in every aligner, like the rest. Signs and order of the components are arbitrary in each fit, so `pca-associations.py` compares the association of each variable with PC1–PC4: Kruskal-Wallis for run, group, diagnosis, sex and time point; Spearman for depth, HBB fraction, age, body-mass index, arterial saturation and pressure of oxygen. `pca-agreement.tsv` counts in how many aligners each association has p < 0.05. The clinical variables come from the clinical table; without it the rest are still tested.
 
+## Permutation p-values
+
+The Wald p-values of DESeq2 assume that the negative binomial model is right. `permutation.R` compares the same statistic with its own distribution in these data. It permutes the labels 2,000 times, respecting the design: within each sequencing run for the cross-sectional contrasts, between patients when both time points are pooled, and before against after within each patient for the paired contrast. In every permutation it refits the main configuration in every aligner. The statistic of a gene is the absolute value of the median Wald statistic across aligners, and the p-value is (1 + b) / (B + 1), where b is the number of permutations with a statistic at least as large as the observed one. The p-values are adjusted across the genes of each contrast with Benjamini-Hochberg and, for the family-wise error rate, with the single-step maxT of Westfall and Young. Each permutation has its own seed, so the result does not depend on the number of cores. The rule is long: 2,000 permutations × 5 contrasts × 9 aligners.
+
+## Corrections over all the tests
+
+The adjusted p-values of the multiverse correct across the 30 genes of each contrast. The article also corrects across all the tests it reports: the 30 genes in seven contrasts (the six comparisons of the Results and the paired comparison restricted to the patients whose two samples were sequenced in the same run), 210 tests. `multiple-testing.py` applies Benjamini-Hochberg to those 210 tests within one configuration and one aligner, so that each family is exactly 210 tests, and gives the medians across aligners. It also gives, for every contrast and gene, the smallest change detectable with 80% power, 2.80 times the standard error of the log2 fold change. The seven contrasts are not independent, because the diagnosis subgroups are subsets of the baseline cases and all of them share the controls, so this correction is conservative.
+
 ## Clinical table
 
 The demographics lever and three contrasts (interactions with sex, and mild against moderate hypoxemia) need the clinical table described in `data/README.md`. It is not public, so `multiverse` stops with a message when it is missing. In `AFTER_vs_BEFORE_unpaired`, which is only a comparison term for the paired contrast, age and sex are in the model in both branches of that lever, as in the article.
@@ -66,3 +76,7 @@ The sensitivity models were compared fit by fit with the authors' analysis (8,10
 The PCA was compared with the authors' analysis: the explained variance of the four components equals theirs in every aligner (at most 0.0005 points apart), and of the 396 associations of the raw matrix, 395 have the same verdict. The other one (diagnosis on PC3 with SubJunc, p 0.048 here and 0.056 there) changes because one control had no clinical diagnosis in the authors' table and was left out of that test; here the diagnosis of every control is CONTROL, so diagnosis and group are the same variable. With STAR and the run removed, PC1 and PC2 explain 18.7% and 13.8% of the variance, and the thirteen associations that the authors compared before and after the adjustment (their table `pca-ajuste-de-corrida`) have the same p-values, including those cited in the caption of Figure 1. With SubJunc, run and depth are still associated with PC1 after the adjustment (p 0.019 and 0.008); its PC1 carries about half the variance in both matrices, unlike the other aligners.
 
 The influence of each patient was compared fit by fit with the authors' analysis: the same fits, with the same significance and the same n in every one; adjusted p-values differ at most in the third decimal, for the same reason. The summary breaks ties between patients by the adjusted p-value; an earlier version broke them by the order of the patient keys, which has no meaning. Applied to the authors' fits, the worst case chooses the same patient as here for every claim.
+
+The permutation p-values were compared with the authors' analysis: the same statistics, p-values, Benjamini-Hochberg and maxT in every contrast and gene. In the follow-up against the controls PGF has a permutation p-value of 0.019 (Benjamini-Hochberg 0.152).
+
+The corrections over all the tests were compared with the authors' analysis. Every column matches except the adjustment over the 210 tests, which the authors had computed with the four sample conventions of the multiverse pooled into one family (480 to 840 tests instead of 210). With one family of 210 tests per configuration, PGF has adjusted p-values 0.134 and 0.144 in the two comparisons where it is significant within its contrast, instead of 0.150 and 0.180. No test crosses 0.05 either way, so the conclusion is the same; the article and its Table S2 were corrected before the second round of review.

@@ -2,6 +2,21 @@
 
 Reverse chronological order.
 
+## 2026-12-15 — stage 05-differential-expression verified
+
+- `permutation` finished and equals the authors' analysis in every contrast and gene; PGF in the follow-up against the controls: permutation p-value 0.019, Benjamini-Hochberg 0.152.
+- `multiverse` was run again together with `multiple_testing`: the whole grid is identical to the earlier run and `multiverse-claims.tsv` is byte-identical. `multiple-testing.tsv` gives PGF 0.134 and 0.144 over the 210 tests. Stage 05 is complete.
+
+## 2026-12-15 — stage 06-protein verified
+
+- The paired test of the immunoassays and the protein–transcript correlations, from Table S3 of the article (`config/immunoassays.tsv`), so the stage needs no private data. Every estimate, interval and p-value equals the authors' analysis.
+
+## 2026-12-14 — stage 05-differential-expression: corrections over all the tests; permutation running
+
+- `multiple_testing` corrects across the 210 tests of the article within one configuration and one aligner. The authors' correction had pooled the four sample conventions into one family; with 210 tests PGF has adjusted p-values 0.134 and 0.144 instead of 0.150 and 0.180. No test crosses 0.05 and the article was corrected.
+- `permutation` (2,000 permutations × 5 contrasts × 9 aligners) is running; its first permutations reproduce the authors' statistics exactly.
+- Correction: the previous entry called stage 05 complete. It is not complete until the permutation p-values are verified.
+
 ## 2026-12-14 — stage 05-differential-expression: PCA; stage complete
 
 - `pca` and `pca_associations`: PCA in every aligner, raw and with the run removed. Explained variance equal to the authors'; 395 of 396 associations with the same verdict; Figure 1 (STAR, run removed: 18.7% and 13.8%) and its caption p-values reproduced. With SubJunc the run is still associated with PC1 after the adjustment.

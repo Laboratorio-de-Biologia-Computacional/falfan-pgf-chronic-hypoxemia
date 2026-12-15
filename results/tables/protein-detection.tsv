@@ -1,0 +1,7 @@
+analyte	measurements	non_detections	pct_non_detected	median	q25	q75
+HIF1A_pg_mL	86	70	81.4	0.0	0.0	0.0
+VEGF_pg_mL	86	8	9.3	215.87	56.765	380.11
+EPO_mIU_mL	86	12	14.0	6.1	2.79	14.97
+EGLN1_ng_mL	86	0	0.0	4.984	3.772	6.873
+EPAS1_pg_mL	86	18	20.9	165.645	31.512	480.613
+hemoglobin_g_dL	86	0	0.0	16.4	15.4	17.7

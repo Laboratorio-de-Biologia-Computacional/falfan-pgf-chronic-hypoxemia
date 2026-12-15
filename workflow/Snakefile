@@ -29,6 +29,10 @@ rule all:
         # also needs the clinical table, with a bmi column
         "results/tables/sensitivity-summary.tsv",
         "results/tables/pca-agreement.tsv",
+        "results/tables/permutation-summary.tsv",
+        "results/tables/multiple-testing.tsv",
+        "results/tables/protein-paired.tsv",
+        "results/tables/protein-transcript.tsv",
 
 
 rule check_samples:
@@ -472,3 +476,72 @@ rule pca_associations:
         "python {input.script} {input.components} {input.samples} {params.clinical} "
         "{output.associations} {output.agreement}"
 
+
+rule permutation:
+    """Permutation p-values of the main configuration, with Benjamini-Hochberg and
+    the maxT of Westfall and Young (stage 05). Long: 2000 permutations x 5 contrasts
+    x 9 aligners."""
+    input:
+        counts=expand("results/counts/{aligner}/amplicons.tsv", aligner=config["aligners"]),
+        samples="config/samples.tsv",
+        scripts=["workflow/scripts/05-differential-expression/permutation.R",
+                 "workflow/scripts/05-differential-expression/contrasts.R"],
+    output:
+        summary="results/tables/permutation-summary.tsv",
+        detail="results/differential/permutation-by-aligner.csv.gz",
+    threads: 16
+    conda:
+        "../envs/analysis-r.yml"
+    shell:
+        "Rscript {input.scripts[0]} --counts results/counts --samples {input.samples} "
+        "--detail {output.detail} --summary {output.summary} --permutations 2000 --cores {threads}"
+
+
+rule multiple_testing:
+    """The 210 tests of the study with Benjamini-Hochberg within each contrast and
+    across all of them, and the smallest change detectable (stage 05)."""
+    input:
+        grid="results/differential/multiverse-grid.csv.gz",
+        script="workflow/scripts/05-differential-expression/multiple-testing.py",
+    output:
+        "results/tables/multiple-testing.tsv",
+    conda:
+        "../envs/analysis-py.yml"
+    shell:
+        "python {input.script} {input.grid} {output}"
+
+
+rule protein_paired:
+    """Detection of each analyte and the paired test before and after oxygen, with its
+    sensitivity to the value given to non-detections (stage 06)."""
+    input:
+        data="config/immunoassays.tsv",
+        script="workflow/scripts/06-protein/paired.py",
+    output:
+        detection="results/tables/protein-detection.tsv",
+        paired="results/tables/protein-paired.tsv",
+        substitution="results/tables/protein-paired-substitution.tsv",
+    conda:
+        "../envs/analysis-py.yml"
+    shell:
+        "python {input.script} {input.data} {output.detection} {output.paired} "
+        "{output.substitution}"
+
+
+rule protein_transcript:
+    """Spearman correlations of each protein with its transcript, adjusted for the
+    sequencing run, within each run, and each variable against the run (stage 06)."""
+    input:
+        data="config/immunoassays.tsv",
+        samples="config/samples.tsv",
+        counts="results/counts/star/amplicons.tsv",
+        script="workflow/scripts/06-protein/correlations.py",
+    output:
+        correlations="results/tables/protein-transcript.tsv",
+        by_run="results/tables/protein-transcript-by-run.tsv",
+        run="results/tables/protein-run.tsv",
+    conda:
+        "../envs/analysis-py.yml"
+    shell:
+        "python {input.script} {input.data} {input.samples} {input.counts} "
+        "{output.correlations} {output.by_run} {output.run}"

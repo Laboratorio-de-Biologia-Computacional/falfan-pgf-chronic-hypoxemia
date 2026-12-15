@@ -23,6 +23,23 @@ One row per sequenced library. Written by the authors' export script from the st
 
 One row per FASTQ file: `library`, `read` (`R1` or `R2`), `file` (name in GEO) and `md5` (checksum registered in GEO). Stage `01-data` checks the files against it.
 
+## immunoassays.tsv — data dictionary
+
+One row per blood measurement of the five circulating proteins and hemoglobin: 86 measurements of 61 participants. It is Table S3 of the article, written by the authors' export script; do not edit by hand.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `libraries` | text | Library or libraries (`HX-S…`, separated by `;`) sequenced from the blood of this visit; `NA` if the visit was not sequenced. |
+| `person` | text | Public person key (`HX-P…`), as in `samples.tsv`. |
+| `group` | text | `Case` or `Control`. |
+| `diagnosis` | text | `OSA`, `COPD`, `ILD` or `Control`. |
+| `time` | text | `BEFORE`, `AFTER` or `CONTROL`, from the record of the immunoassay. |
+| `HIF1A_pg_mL`, `VEGF_pg_mL`, `EPAS1_pg_mL` | number | Concentration in pg/mL; `0` is a non-detection. |
+| `EPO_mIU_mL` | number | Erythropoietin in mIU/mL; `0` is a non-detection. |
+| `EGLN1_ng_mL` | number | EGLN1 in ng/mL. |
+| `hemoglobin_g_dL` | number | Blood hemoglobin in g/dL. |
+| `note` | text | How the measurement was matched to its library when the record and the sample table disagree. |
+
 ## config.yaml
 
 `raw_dir`, the folder with the raw FASTQ files (default `data/raw`); `verify_checksums`, whether to compare each file with its GEO checksum (default `true`); and `threads`.
