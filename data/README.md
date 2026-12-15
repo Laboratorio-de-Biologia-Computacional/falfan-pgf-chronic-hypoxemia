@@ -12,5 +12,6 @@ Clinical variables are not distributed. With authorization, place the table in `
 | `sex` | `female` or `male` |
 | `age` | years |
 | `hypoxemia_grade` | `Mild` or `Moderate` for patients, empty for controls |
+| `bmi` | body-mass index, kg/m²; used only by the sensitivity models of stage 05 |
 
 Stage `05-differential-expression` stops with a message if the table is missing: the verdicts of the article include age and sex as a lever of the multiverse and three contrasts by sex or grade, so they cannot be reproduced without it.

@@ -3,7 +3,7 @@ type: Pipeline
 title: "Stage 05-differential-expression: multiverse of differential expression"
 license: CC-BY-4.0
 schema:input: "results/counts/<aligner>/amplicons.tsv and panel-genes.tsv; config/samples.tsv; data/clinical/covariates.tsv (not versioned)"
-schema:output: "results/tables/multiverse-claims.tsv; results/tables/influence-summary.tsv; results/differential/ (not versioned)"
+schema:output: "results/tables/multiverse-claims.tsv; results/tables/influence-summary.tsv; results/tables/sensitivity-summary.tsv; results/differential/ (not versioned)"
 ---
 
 # Stage 05-differential-expression: multiverse of differential expression
@@ -17,3 +17,5 @@ Rule `influence` removes each patient in turn, with all of their samples, and fi
 Age, sex and hypoxemia grade come from a clinical table that the repository does not version (`data/README.md`). Without it the rule `multiverse` stops and says which file is missing; `influence` does not need it.
 
 Verified on the authors' server against the analysis of the article: the same claims, configurations, verdicts and sample counts. Effect sizes and adjusted p-values differ only where the counts of stage 03 differ by a few read pairs. The leave-one-patient-out fits equal those of the authors, with the same significance in every fit; the summary breaks ties between patients by the adjusted p-value rather than by the order of the patient keys.
+
+Rule `sensitivity` (`sensitivity.R`) fits the five cross-sectional contrasts with age and sex, body-mass index, the HBB share of each library, and all together, on the same samples. Compared fit by fit with the authors' analysis: same n and same significance in all 8,100 fits; 28 of the 30 rows of Table S4 identical and the other two differ in the rounding of a median that falls on the half.

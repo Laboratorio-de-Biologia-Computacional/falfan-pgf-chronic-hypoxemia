@@ -26,6 +26,8 @@ rule all:
         # needs the clinical table, which is not public: see data/README.md
         "results/tables/multiverse-claims.tsv",
         "results/tables/influence-summary.tsv",
+        # also needs the clinical table, with a bmi column
+        "results/tables/sensitivity-summary.tsv",
 
 
 rule check_samples:
@@ -408,4 +410,27 @@ rule influence:
     shell:
         "Rscript {input.scripts[0]} --counts results/counts --samples {input.samples} "
         "--detail {output.detail} --summary {output.summary} --cores {threads}"
+
+
+rule sensitivity:
+    """The cross-sectional contrasts with age, sex, body-mass index and the HBB share
+    added one by one, on the same samples (stage 05). Needs the clinical table with
+    a bmi column; stops with a message if it is not there."""
+    input:
+        counts=expand("results/counts/{aligner}/amplicons.tsv", aligner=config["aligners"]),
+        samples="config/samples.tsv",
+        scripts=["workflow/scripts/05-differential-expression/sensitivity.R",
+                 "workflow/scripts/05-differential-expression/contrasts.R"],
+    output:
+        summary="results/tables/sensitivity-summary.tsv",
+        detail="results/differential/sensitivity-by-model.csv.gz",
+    params:
+        clinical=config["clinical"],
+    threads: 9
+    conda:
+        "../envs/analysis-r.yml"
+    shell:
+        "Rscript {input.scripts[0]} --counts results/counts --samples {input.samples} "
+        "--clinical {params.clinical} --detail {output.detail} --summary {output.summary} "
+        "--cores {threads}"
 

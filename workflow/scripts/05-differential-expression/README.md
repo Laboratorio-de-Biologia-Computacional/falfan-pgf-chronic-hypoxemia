@@ -2,13 +2,14 @@
 
 Differential expression with DESeq2 across the multiverse of configurations, influence of each patient, sensitivity models and PCA.
 
-**Status: multiverse and influence of each patient verified; sensitivity models and PCA pending.**
+**Status: multiverse, influence of each patient and sensitivity models verified; PCA pending.**
 
 | Script | Rule | Output |
 |---|---|---|
 | `contrasts.R` | — | the study design and its contrasts, defined once |
 | `multiverse.R` | `multiverse` | `results/tables/multiverse-claims.tsv`; the whole grid in `results/differential/multiverse-grid.csv.gz` (not versioned) |
 | `influence.R` | `influence` | `results/tables/influence-summary.tsv`; every fit in `results/differential/influence-by-patient.csv.gz` (not versioned) |
+| `sensitivity.R` | `sensitivity` | `results/tables/sensitivity-summary.tsv`; every fit in `results/differential/sensitivity-by-model.csv.gz` (not versioned) |
 
 ## The multiverse
 
@@ -40,6 +41,10 @@ It runs on the contrasts of cases against controls at each time, sleep apnea aga
 
 The patient keys are the public ones of `config/samples.tsv`. This step does not need the clinical table.
 
+## Sensitivity models
+
+`sensitivity.R` fits the five cross-sectional contrasts of cases against controls (follow-up, baseline, and each diagnosis at baseline) with six models on the same samples, those with age, sex and body-mass index: the reference `~ run + group`, then age and sex, body-mass index, the three together, the share of HBB in the library, and all four. Continuous covariates are standardized within each contrast; the HBB share is computed in each aligner on the summed columns. The rest is the main configuration of the multiverse. `sensitivity-summary.tsv` gives, for every gene, contrast and model, the median log2 fold change and adjusted p-value across the nine aligners and in how many of them the gene is significant; Table S4 of the article is its PGF rows.
+
 ## Clinical table
 
 The demographics lever and three contrasts (interactions with sex, and mild against moderate hypoxemia) need the clinical table described in `data/README.md`. It is not public, so `multiverse` stops with a message when it is missing. In `AFTER_vs_BEFORE_unpaired`, which is only a comparison term for the paired contrast, age and sex are in the model in both branches of that lever, as in the article.
@@ -47,5 +52,7 @@ The demographics lever and three contrasts (interactions with sex, and mild agai
 ## Verification
 
 Run on the authors' server on the count tables of stage 03, with the clinical table. The claims, their number of configurations, the number of significant configurations, the verdicts, the deciding choice and every n equal those of the article. The log2 fold changes and adjusted p-values of the main configuration differ at most in the fourth decimal, because a few counts differ by one or a few read pairs (see stage 03).
+
+The sensitivity models were compared fit by fit with the authors' analysis (8,100 fits): the same n in every fit and the same significance in all of them; log2 fold changes differ at most by 0.002 and adjusted p-values by 0.001. Of the 30 rows of Table S4, 28 are identical; in the other two (ILD at baseline, reference and body-mass index) a median that falls on the half rounds the other way (−0.545 and 0.8455).
 
 The influence of each patient was compared fit by fit with the authors' analysis: the same fits, with the same significance and the same n in every one; adjusted p-values differ at most in the third decimal, for the same reason. The summary breaks ties between patients by the adjusted p-value; an earlier version broke them by the order of the patient keys, which has no meaning. Applied to the authors' fits, the worst case chooses the same patient as here for every claim.

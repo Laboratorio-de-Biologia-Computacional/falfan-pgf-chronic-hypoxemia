@@ -2,6 +2,10 @@
 
 Reverse chronological order.
 
+## 2026-12-14 — stage 05-differential-expression: sensitivity models
+
+- `sensitivity` adds age, sex, body-mass index and the HBB share to the cross-sectional contrasts on the same samples. Same n and significance as the authors' analysis in all 8,100 fits; Table S4 reproduced (28 of 30 rows identical, two differ in the rounding of a median on the half). The clinical table needs a `bmi` column (data/README.md).
+
 ## 2026-12-14 — stage 04-aligner-benchmark: products outside the panel
 
 - `off_panel_stacks` scans the HISAT2 alignments for stacks of reads with a fixed start outside the panel. The four products of the article are found with the same primers (TENT5C and CASZ1 from the HMOX1 forward primer, SLC24A4 from the EPO forward primer, none for RAP1GAP2). Differences reported to the authors: 20,971 and 701 reads instead of 20,972 and 703; 68 TENT5C reads chimeric with HBB instead of 85; four more stacks with the same signature that the article does not describe. Stage 04 is complete.

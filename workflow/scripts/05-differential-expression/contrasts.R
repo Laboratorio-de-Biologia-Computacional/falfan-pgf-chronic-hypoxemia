@@ -258,7 +258,7 @@ study_design <- function(samples, clinical = NULL, convention = "summed") {
 
   if (!is.null(clinical)) {
     cv <- read.delim(clinical, stringsAsFactors = FALSE)
-    cols <- intersect(c("library", "sex", "age", "hypoxemia_grade"), names(cv))
+    cols <- intersect(c("library", "sex", "age", "hypoxemia_grade", "bmi"), names(cv))
     d <- merge(d, cv[, cols], by = "library", all.x = TRUE, sort = FALSE)
     # no imputation: a value filled in by hand would turn a check into something else
     missing <- d$library[is.na(d$sex) | is.na(d$age)]

@@ -41,7 +41,7 @@ Cylinders are data, rectangles are stages, parallelograms are inputs and outputs
 | `02-quality-control` | FastQC and MultiQC; quality metrics per file and a summary of the sequencing | verified |
 | `03-alignment` | Aligns the reads to GRCh38 with ten aligners and counts them per amplicon and per gene; genes outside the panel go to a separate table | counting verified |
 | `04-aligner-benchmark` | Compares the aligners: what each puts on the panel, recovery against the reads, products outside the panel | verified |
-| `05-differential-expression` | Sums the technical replicates; DESeq2 across the multiverse of configurations, influence of each patient, sensitivity models, PCA | multiverse and influence verified; the rest pending |
+| `05-differential-expression` | Sums the technical replicates; DESeq2 across the multiverse of configurations, influence of each patient, sensitivity models, PCA | multiverse, influence and sensitivity models verified; PCA pending |
 | `06-protein` | Paired tests of the immunoassays and protein–transcript correlations | pending |
 | `07-figures-tables` | Figures and supplementary tables of the article | pending |
 
