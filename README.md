@@ -2,8 +2,6 @@
 
 Code and workflow to reproduce the analysis of the article *Differential transcriptomic profile in response to hypoxia among chronic lung diseases with supplemental oxygen* (Cells, manuscript cells-4668415, under review).
 
-> **Status: under construction.** The workflow is being assembled stage by stage from the authors' working repository. Each stage is added only after its outputs have been checked against the article; the stage table below shows which ones are already here.
-
 [English](#english) · [Español](#español)
 
 ---
@@ -122,7 +120,7 @@ El diagrama y la tabla de etapas de la sección en inglés valen para las dos ve
 4. Pon las lecturas crudas en `data/raw/` (ver `workflow/scripts/01-data/README.md`).
 5. Corre el flujo desde la raíz del repositorio: `snakemake --cores 4 all`.
 
-Solo corren las etapas ya migradas.
+Las etapas 05 y 07 necesitan además la tabla clínica, que no es pública (ver `data/README.md`).
 
 ### Datos
 

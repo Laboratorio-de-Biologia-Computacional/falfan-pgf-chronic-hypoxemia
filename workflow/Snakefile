@@ -3,8 +3,8 @@
 # Run from the repository root:
 #   snakemake --cores 4 all
 #
-# Stages are added one at a time (see README.md). For now the workflow only checks
-# the sample table that every later stage reads.
+# Seven stages, from the raw reads to the figures and tables of the article (see
+# README.md). Stages 05 and 07 also need the clinical table, which is not public.
 
 import pandas as pd
 
