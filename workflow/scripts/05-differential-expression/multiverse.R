@@ -245,7 +245,7 @@ one_block <- function(i) {
             r$normalization <- nn; r$demographics <- demog; r$sample_convention <- nc
             r$n_samples <- nrow(cl); r$n_genes_universe <- length(genes)
             r$unit_of_observation <- s$unit_of_observation
-            r$n_patients <- s$n_pacientes
+            r$n_patients <- s$n_patients
             r$n_smaller_group <- s$n_smaller_group; r$n_smallest_cell <- s$n_smallest_cell
             out[[length(out) + 1]] <- r
           }

@@ -205,7 +205,7 @@ design_contrasts <- function(d, split_pairs, with_demographics = FALSE) {
     # both branches would fill the denominator with identical copies
     if (is.null(s[[lab]]$uses_demographics)) s[[lab]]$uses_demographics <- FALSE
     s[[lab]]$unit_of_observation <- if (!is.null(s[[lab]]$collapse_by)) "patient" else "sample"
-    s[[lab]]$n_pacientes <- length(unique(s[[lab]]$col$person))
+    s[[lab]]$n_patients <- length(unique(s[[lab]]$col$person))
     # an interaction rests on the smallest cell of the cross, not on its sides
     s[[lab]]$n_smallest_cell <- if (is.null(s[[lab]]$crossed)) k else {
       cr <- s[[lab]]$crossed
