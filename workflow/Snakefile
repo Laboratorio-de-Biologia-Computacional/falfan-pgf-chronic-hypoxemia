@@ -28,6 +28,7 @@ rule all:
         "results/tables/influence-summary.tsv",
         # also needs the clinical table, with a bmi column
         "results/tables/sensitivity-summary.tsv",
+        "results/tables/pca-agreement.tsv",
 
 
 rule check_samples:
@@ -433,4 +434,41 @@ rule sensitivity:
         "Rscript {input.scripts[0]} --counts results/counts --samples {input.samples} "
         "--clinical {params.clinical} --detail {output.detail} --summary {output.summary} "
         "--cores {threads}"
+
+
+rule pca:
+    """PCA of the panel in every aligner, raw and with the sequencing run removed
+    (stage 05)."""
+    input:
+        counts=expand("results/counts/{aligner}/amplicons.tsv", aligner=config["aligners"]),
+        samples="config/samples.tsv",
+        script="workflow/scripts/05-differential-expression/pca.R",
+    output:
+        components="results/tables/pca-components.tsv",
+        variance="results/tables/pca-variance.tsv",
+    conda:
+        "../envs/analysis-r.yml"
+    shell:
+        "Rscript {input.script} --counts results/counts --samples {input.samples} "
+        "--components {output.components} --variance {output.variance}"
+
+
+rule pca_associations:
+    """Which variables go with each component, and in how many aligners (stage 05).
+    Uses the clinical table if it is there; without it, only the technical and
+    design variables are tested."""
+    input:
+        components="results/tables/pca-components.tsv",
+        samples="config/samples.tsv",
+        script="workflow/scripts/05-differential-expression/pca-associations.py",
+    output:
+        associations="results/tables/pca-associations.tsv",
+        agreement="results/tables/pca-agreement.tsv",
+    params:
+        clinical=config["clinical"],
+    conda:
+        "../envs/analysis-py.yml"
+    shell:
+        "python {input.script} {input.components} {input.samples} {params.clinical} "
+        "{output.associations} {output.agreement}"
 

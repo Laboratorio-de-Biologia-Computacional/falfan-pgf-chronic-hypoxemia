@@ -2,6 +2,10 @@
 
 Reverse chronological order.
 
+## 2026-12-14 — stage 05-differential-expression: PCA; stage complete
+
+- `pca` and `pca_associations`: PCA in every aligner, raw and with the run removed. Explained variance equal to the authors'; 395 of 396 associations with the same verdict; Figure 1 (STAR, run removed: 18.7% and 13.8%) and its caption p-values reproduced. With SubJunc the run is still associated with PC1 after the adjustment.
+
 ## 2026-12-14 — stage 05-differential-expression: sensitivity models
 
 - `sensitivity` adds age, sex, body-mass index and the HBB share to the cross-sectional contrasts on the same samples. Same n and significance as the authors' analysis in all 8,100 fits; Table S4 reproduced (28 of 30 rows identical, two differ in the rounding of a median on the half). The clinical table needs a `bmi` column (data/README.md).
