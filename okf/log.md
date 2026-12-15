@@ -2,6 +2,10 @@
 
 Reverse chronological order.
 
+## 2026-12-14 — stage 04-aligner-benchmark: copies of each amplicon
+
+- `amplicon_copies` aligns each amplicon to the genome with minimap2 in splice mode. The eight copies (five LDHA pseudogenes, EGLN1P1, COPS5P1 and HBD) are at the authors' positions with the same identities; LDHAP7 96.3% and all LDHA copies at 92.6% or more, as in the Results.
+
 ## 2026-12-14 — stage 04-aligner-benchmark: recovery against a direct count
 
 - `direct_count` counts each amplicon in the FASTQ files by the first 15 bases of the reads, without aligning; it equals the authors' count to within 11 reads over 60.9 million. `recovery_by_aligner`: mean recovery 0.88 to 1.27 for the eight aligners of the article, as stated; GSNAP 0.72 and bowtie2 0.14 to 0.16, reported to the authors. Both rules ran with Snakemake on the authors' server and give the same files.

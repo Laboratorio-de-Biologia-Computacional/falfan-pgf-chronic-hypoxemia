@@ -28,3 +28,4 @@ results/alignments/
 results/counts/*/featurecounts-*
 results/counts/*/logs/
 results/differential/
+results/panel/

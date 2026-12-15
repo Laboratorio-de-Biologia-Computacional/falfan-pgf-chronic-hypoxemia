@@ -2,13 +2,14 @@
 
 Compares the aligners: what each one puts on the panel, recovery against the reads, and products outside the panel.
 
-**Status: the panel by aligner and the recovery against a direct count of the reads are verified; the products outside the panel and the identity of the LDHA pseudogenes are pending.**
+**Status: the panel by aligner, the recovery against a direct count of the reads and the copies of each amplicon in the genome are verified; the products outside the panel are pending.**
 
 | Script | Rule | Output |
 |---|---|---|
 | `panel-by-aligner.py` | `panel_by_aligner` | `results/tables/panel-by-aligner.tsv` |
 | `direct-count.py` | `direct_count` (and `index_genome`) | `results/tables/direct-amplicon-counts.tsv`, `direct-count-summary.tsv` |
 | `recovery-by-aligner.py` | `recovery_by_aligner` | `results/tables/recovery-by-aligner.tsv` |
+| `amplicon-copies.py` | `amplicon_fasta`, `amplicon_alignments`, `amplicon_copies` | `results/tables/amplicon-copies.tsv` |
 
 ## The panel by aligner
 
@@ -40,3 +41,14 @@ LDHA shows why every result is repeated with each aligner. Its reads are shared 
 - Mean recovery per library: 0.88 (segemehl) to 1.27 (BWA) for the eight aligners the article reports, as stated in the Results.
 - GSNAP, which the article leaves out of this measure, recovers 0.72 in the amplicon unit with a unique assignment. Reported to the authors.
 - bowtie2: 0.14 as the mean per library and 0.16 as the ratio of the totals; the article says 15%.
+
+## Copies of each amplicon in the genome
+
+`amplicon-copies.py` writes the sequence of each amplicon, minimap2 aligns it to the whole genome in splice mode and reports every alignment, and the script gives one row per alignment with its identity, (M − NM) / M over the aligned bases, and the genes of the annotation at that place. In splice mode the amplicon finds its own gene across the intron as the primary alignment, and contiguous copies of the spliced sequence, which is what a processed pseudogene is, as secondary ones.
+
+Three amplicons have a copy elsewhere: EGLN1 (EGLN1P1, 90.4%), COPS5 (COPS5P1, 88.6%) and HBB (HBD, 99.0% over 95 bases). LDHA has five, all processed pseudogenes: LDHAP7 (96.3%), LDHAP3, LDHAP2, LDHAP4 and LDHAP1 (92.6%).
+
+### Checked against the article
+
+- LDHAP7 matches the LDHA amplicon at 96.3% identity and all five copies at 92.6% or more, as stated in the Results.
+- The eight copies are at the same positions and with the same identities as in the authors' table.

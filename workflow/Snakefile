@@ -19,6 +19,7 @@ rule all:
         "results/tables/quality-summary.tsv",
         "results/tables/panel-by-aligner.tsv",
         "results/tables/recovery-by-aligner.tsv",
+        "results/tables/amplicon-copies.tsv",
         expand("results/counts/{aligner}/{unit}.tsv", aligner=config["aligners"],
                unit=["amplicons", "panel-genes", "off-target-genes"]),
         # needs the clinical table, which is not public: see data/README.md
@@ -296,6 +297,49 @@ rule recovery_by_aligner:
         "../envs/analysis-py.yml"
     shell:
         "python3 {input.script} {input.direct} results/counts {output} {params.aligners}"
+
+
+rule amplicon_fasta:
+    input:
+        genome=config["genome"],
+        fai=config["genome"] + ".fai",
+        bed="config/panel/panel-GRCh38-amplicons.bed",
+        script="workflow/scripts/04-aligner-benchmark/amplicon-copies.py",
+    output:
+        "results/panel/amplicons.fa",
+    conda:
+        "../envs/analysis-py.yml"
+    shell:
+        "python3 {input.script} fasta {input.genome} {input.bed} {output}"
+
+
+rule amplicon_alignments:
+    """Every alignment of each amplicon to the genome. Splice mode finds the gene across
+    its intron (primary) and contiguous copies such as processed pseudogenes (secondary)."""
+    input:
+        fasta="results/panel/amplicons.fa",
+        genome=config["genome"],
+    output:
+        "results/panel/amplicon-copies.sam",
+    threads: 8
+    conda:
+        "../envs/alignment.yml"
+    shell:
+        "minimap2 -a -x splice -p 0.3 -N 50 -t {threads} {input.genome} {input.fasta} > {output}"
+
+
+rule amplicon_copies:
+    """One row per alignment of each amplicon, with its identity and the genes there."""
+    input:
+        sam="results/panel/amplicon-copies.sam",
+        gtf=config["annotation"],
+        script="workflow/scripts/04-aligner-benchmark/amplicon-copies.py",
+    output:
+        "results/tables/amplicon-copies.tsv",
+    conda:
+        "../envs/analysis-py.yml"
+    shell:
+        "python3 {input.script} table {input.sam} {input.gtf} {output}"
 
 
 rule multiverse:
