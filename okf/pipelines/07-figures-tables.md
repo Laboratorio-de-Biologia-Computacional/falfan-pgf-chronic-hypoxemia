@@ -21,6 +21,6 @@ Rules `figure_1`, `figure_2`, `figure_s1` and `figure_s2` draw the four figures 
 
 ## Supplementary tables
 
-Rule `supplementary_tables` writes Tables S1, S2 and S4. Table S3 is `config/immunoassays.tsv`. Table S4 is identical to the submitted one cell by cell. In Table S2 the 210 tests and their blocks match, and the numbers differ at most in the fourth decimal, where the counts of stage 03 differ. In Table S1 four cells differ by 0.001 in the adjusted p-value. The ten targets marked for Table 2 of the main text are the same.
+Rule `supplementary_tables` writes Tables S1, S2 and S4. Table S3 is `config/immunoassays.tsv`. Table S4 is identical to the submitted one cell by cell. In Table S2 the 210 tests and their blocks match, and the numbers differ at most in the fourth decimal, where the counts of stage 03 differ. In Table S1 four cells differ by 0.001 in the adjusted p-value because the submitted workbook rounded them twice; here they are rounded once from the same values. The ten targets marked for Table 2 of the main text are the same.
 
 Details of each comparison are in `workflow/scripts/07-figures-tables/README.md`.

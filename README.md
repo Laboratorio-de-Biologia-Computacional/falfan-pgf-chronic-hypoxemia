@@ -1,6 +1,6 @@
 # falfan-pgf-chronic-hypoxemia
 
-Code and workflow to reproduce the analysis of the article *Differential transcriptomic profile in response to hypoxia among chronic lung diseases with supplemental oxygen* (Cells, manuscript cells-4668415, under review).
+Code and workflow to reproduce the analysis of the article *Differential transcriptomic profile in response to hypoxia among chronic lung diseases with supplemental oxygen* (Cells, manuscript cells-4668415, accepted for publication).
 
 Project website, in Spanish and English: <https://padilla-hipoxia.labbic.com.mx>.
 
