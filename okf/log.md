@@ -2,6 +2,11 @@
 
 Reverse chronological order.
 
+## 2026-12-16 — stage 04-aligner-benchmark: checked against the accepted article
+
+- The LDHA range of the accepted article (0.05% to 3.6%) equals the amplicon unit of `panel_by_aligner`; the earlier range (0.02% to 4.1%) noted on 2026-12-14 was corrected by the authors before acceptance.
+- The GSNAP recovery (0.72), the bowtie2 recovery (14%) and the four further off-panel products were sent by the authors as corrections with the proofs. The stage README and node say so; they will be checked again against the published version.
+
 ## 2026-12-15 — stage 07-figures-tables verified
 
 - Figures 1, 2, S1 and S2 and Tables S1, S2 and S4 are drawn from the tables of stages 05 and 06; each figure writes the values it draws to a table. Compared with the submitted figures and workbook: the same values in every figure, Table S4 identical, and Tables S1 and S2 equal up to the fourth decimal where the counts of stage 03 differ.

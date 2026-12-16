@@ -28,7 +28,7 @@ LDHA shows why every result is repeated with each aligner. Its reads are shared 
 ### Checked against the article
 
 - NOS1 and NOS2, read pairs and libraries with reads for each of the nine aligners of the analysis: all 36 values equal those in the Results.
-- The range of LDHA in the Results (0.02% to 4.1% of the panel reads) is **not** reproduced by these counts: they give 0.05% to 3.6% (amplicon unit) and 0.27% to 4.0% (gene unit). The range is reported to the authors to be corrected or traced to its source.
+- The range of LDHA in the Results of the accepted article, 0.05% to 3.6% of the panel reads, equals the range in the amplicon unit. In the gene unit it is 0.27% to 4.0%. The submitted manuscript gave 0.02% to 4.1%, which these counts did not reproduce; the authors corrected it before acceptance.
 
 ## Recovery against a direct count of the reads
 
@@ -39,9 +39,10 @@ LDHA shows why every result is repeated with each aligner. Its reads are shared 
 ### Checked against the article
 
 - The direct count equals the one the authors computed with the AmpliSeq manifest instead of the genome: the totals per amplicon differ by at most 11 reads over 60.9 million.
-- Mean recovery per library: 0.88 (segemehl) to 1.27 (BWA) for the eight aligners the article reports, as stated in the Results.
-- GSNAP, which the article leaves out of this measure, recovers 0.72 in the amplicon unit with a unique assignment. Reported to the authors.
-- bowtie2: 0.14 as the mean per library and 0.16 as the ratio of the totals; the article says 15%.
+- Mean recovery per library: 0.88 (segemehl) to 1.27 (BWA) for eight of the nine aligners of the analysis, as stated in the Results.
+- GSNAP recovers 0.72 in the amplicon unit with a unique assignment.
+- bowtie2: 0.14 as the mean per library and 0.16 as the ratio of the totals.
+- The accepted article does not give the GSNAP value and gives 15% for bowtie2. The authors sent the correction with the proofs (0.72 for GSNAP and 14% for bowtie2); this section will be checked again against the published version.
 
 ## Copies of each amplicon in the genome
 
@@ -71,4 +72,4 @@ The table holds four kinds of stacks, which its columns tell apart:
 - TENT5C: 701 reads in 77 libraries, from the HMOX1 forward primer, whose last 13 of 15 bases pair 7 bases upstream of the start; none in the assay controls. The article gives 703 reads, and 85 chimeric with HBB where this script finds 68. The two counts look at the same product, a TENT5C fragment joined to the start of the HBB amplicon, from different sides. The article counts the reads whose own sequence crosses the junction and ends in a short soft clip from HBB (13 bases, most of them from the HBB reverse primer). In TENT5C all 68 here come from the other criterion, the mate on the HBB amplicon: those clips are shorter than the 15 bases this script requires, so it finds none of them. A short fragment shows the junction inside the read, a long one between the two mates, so the two counts overlap only in part and neither is the total.
 - CASZ1: 130 reads in 41 libraries, HMOX1 forward primer (13 of 15), present in the four assay controls.
 - SLC24A4: 113 reads in 35 libraries, EPO forward primer (13 of 15), 63 bases from the start.
-- Four other stacks have the same signature and a primer that pairs 10 to 14 bases from its 3' end: near ZNF254 on chromosome 19 (1,606 reads in 91 libraries, EPAS1 reverse primer), LINC01456 on chromosome X (970 in 50, HMOX1 forward), RPL18A (478 in 66, COPS5 forward) and LRRC14 (122 in 41, EPO forward). The article describes four products; these are reported to the authors.
+- Four other stacks have the same signature and a primer that pairs 10 to 14 bases from its 3' end: near ZNF254 on chromosome 19 (1,606 reads in 91 libraries, EPAS1 reverse primer), LINC01456 on chromosome X (970 in 50, HMOX1 forward), RPL18A (478 in 66, COPS5 forward) and LRRC14 (122 in 41, EPO forward). The accepted article describes four products; the authors added these four with the proofs.
