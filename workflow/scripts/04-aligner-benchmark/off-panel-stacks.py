@@ -14,7 +14,9 @@ aligner, and describes each stack so it can be told apart from background:
      the median MAPQ, reads chimeric with HBB, the most abundant product of the panel
      (the mate aligned on the HBB amplicon, or a soft-clipped end of 15 bases or more
      that carries a 15-mer of it; not every aligner writes supplementary alignments)
-     and the genes there;
+     and the genes there. A junction inside the read with a clip shorter than 15
+     bases is not counted: in TENT5C every chimeric read found here has its mate on
+     HBB;
   4. looks for the best panel primer within 200 bases of the most frequent start, on
      both strands. A primer can prime off target when its 3' end pairs, so it is
      scored by the bases that match counted from its 3' end until the first mismatch
